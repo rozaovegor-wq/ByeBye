@@ -15,7 +15,6 @@
 users ─┬─< sessions
        ├─< otp_codes (по номеру телефона)
        ├── buyer_settings
-       ├─< saved_travelers
        ├─< favorites >── tours
        ├─< orders >── tours
        ├─< push_tokens
@@ -89,19 +88,6 @@ settings — настройки платформы (ставка сбора, с�
 | notify_orders | bool | «Статус брони и сообщения» |
 | saved_filters | jsonb | Фильтры поиска для уведомлений о новых турах |
 | last_new_tours_push_at | timestamptz, null | Ограничение частоты |
-
-### saved_travelers — «Туристы для быстрой брони»
-| Поле | Тип | Описание |
-| --- | --- | --- |
-| id | uuid | |
-| user_id | uuid → users | |
-| full_name_latin | text 🔒 | Как в паспорте |
-| birth_date | date 🔒 | |
-| passport_number | text 🔒 | |
-| passport_expires | date 🔒 | |
-| iin | text 🔒, null | ИИН (если решим собирать) |
-
-Набор полей зависит от решения по вопросу 9 в ТЗ.
 
 ---
 
@@ -259,10 +245,9 @@ settings — настройки платформы (ставка сбора, с�
 | id | uuid | |
 | order_id | uuid → orders | |
 | position | smallint | 1 — первый турист |
-| full_name_latin | text 🔒 | |
-| birth_date | date 🔒, null | |
-| passport_number | text 🔒, null | |
-| passport_expires | date 🔒, null | |
+| full_name | text | Имя и фамилия первого туриста, как в паспорте |
+
+Паспортные данные в базе отдельными полями не хранятся: оператор запрашивает их в чате (ТЗ, раздел 3.10).
 
 ### order_status_history
 | Поле | Тип | Описание |
@@ -280,6 +265,7 @@ settings — настройки платформы (ставка сбора, с�
 | id | uuid | |
 | order_id | uuid → orders | |
 | provider | text | Код платёжного провайдера (`mock` в разработке) |
+| method | enum `card`,`kaspi`,`apple_pay`,`google_pay` | Способ оплаты; Kaspi Red не принимается |
 | provider_payment_id | text, уникальный | |
 | idempotency_key | text, уникальный | Защита от двойного списания |
 | status | enum `pending`,`held`,`captured`,`released`,`refunded`,`partially_refunded`,`failed` | |
@@ -365,9 +351,10 @@ settings — настройки платформы (ставка сбора, с�
 | --- | --- | --- |
 | id | uuid | |
 | message_id | uuid → chat_messages | |
-| file_key | text | |
+| file_key | text | Закрытое хранилище, файл зашифрован (может содержать фото паспорта) |
 | mime | text | |
 | size_bytes | int | |
+| delete_after | timestamptz, null | Автоудаление через 90 дней после поездки |
 
 ---
 
@@ -401,7 +388,7 @@ settings — настройки платформы (ставка сбора, с�
 | operator_response_minutes | 30 |
 | payment_timeout_minutes | 15 |
 | low_seats_threshold | 3 |
-| payout_rule | `on_confirm` (варианты: `on_confirm`, `after_departure`, `split`) |
+| payout_rule | `on_confirm` — решено: выплата оператору сразу при поступлении денег (варианты на будущее: `after_departure`, `split`) |
 | insurance_warning_days | 14 |
 
 ---
@@ -415,7 +402,8 @@ settings — настройки платформы (ставка сбора, с�
 | Неоплаченные заказы | каждую минуту | `created` старше 15 минут → отмена |
 | Истечение предложений | каждую минуту | `on_sale` с прошедшим `offer_valid_until` → `expired` |
 | Завершение поездок | раз в час | `confirmed` после `return_date` → `completed`, предложить отзыв |
-| Выплаты | раз в 10 минут | Отправить выплаты с наступившим `scheduled_at` |
+| Выплаты | сразу при подтверждении + повтор неудачных раз в 10 минут | Отправить оператору его долю; при сплит-платеже провайдер делает это сам |
+| Удаление вложений | раз в день | Удалить вложения чата с прошедшим `delete_after` |
 | Статистика операторов | раз в час | Пересчитать рейтинг, отмены, время ответа |
 | Полисы | раз в день | Предупреждения и скрытие туров при истёкшем полисе |
 | Уведомления по избранному | при изменении тура | Снижение цены, мало мест, тур закончился |

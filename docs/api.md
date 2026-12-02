@@ -30,8 +30,6 @@
 | GET / PATCH | `/me/notifications` 👤 | `{ newTours, favorites, orders }` |
 | PUT | `/me/saved-filters` 👤 | Фильтры для уведомлений о новых турах |
 | POST | `/me/push-tokens` 👤 | `{ token, platform }` |
-| GET / POST | `/me/travelers` 👤 | Туристы для быстрой брони |
-| PATCH / DELETE | `/me/travelers/{id}` 👤 | |
 
 ## 2. Справочники
 
@@ -39,7 +37,7 @@
 | --- | --- | --- |
 | GET | `/cities` | Города вылета, `isFeatured` для быстрого переключателя |
 | GET | `/destinations?q=тур` | Подсказки для поля «Куда» |
-| GET | `/config` | Публичные настройки: `feeRate`, `operatorResponseMinutes`, `lowSeatsThreshold`, ссылки на документы |
+| GET | `/config` | Публичные настройки: `paymentMethods` (доступные способы оплаты), `feeRate`, `operatorResponseMinutes`, `lowSeatsThreshold`, ссылки на документы |
 
 ## 3. Туры (покупатель)
 
@@ -95,7 +93,7 @@
 | Метод | Путь | Описание |
 | --- | --- | --- |
 | POST | `/orders/quote` 👤 | `{ tourId, travelers }` → актуальная цена и итог. Используется на экране бронирования |
-| POST | `/orders` 👤 | `{ tourId, travelers, expectedTotalKzt, travelersData: [{ fullNameLatin, … }] }` + `Idempotency-Key`. Создаёт заказ `created` и платёж. Ответ `{ order, payment: { redirectUrl } }` — страница оплаты провайдера. Ошибки `TOUR_UNAVAILABLE`, `NOT_ENOUGH_SEATS`, `PRICE_CHANGED` (с новой ценой) |
+| POST | `/orders` 👤 | `{ tourId, travelers, expectedTotalKzt, firstTravelerName, paymentMethod: "card" | "kaspi" | "apple_pay" | "google_pay" }` + `Idempotency-Key`. Создаёт заказ `created` и платёж. Ответ `{ order, payment: { redirectUrl } }` — страница оплаты провайдера. Ошибки `TOUR_UNAVAILABLE`, `NOT_ENOUGH_SEATS`, `PRICE_CHANGED` (с новой ценой) |
 | GET | `/orders?tab=upcoming\|past` 👤 | Мои заказы |
 | GET | `/orders/{id}` 👤 | Детали: статус, таймер `operatorDeadlineAt`, суммы, туристы, тур, `canReview` |
 | POST | `/orders/{id}/review` 👤 | `{ rating, tags, text }`. Ошибки `ORDER_NOT_COMPLETED`, `REVIEW_EXISTS` |
@@ -166,7 +164,7 @@
 | Метод | Путь | Описание |
 | --- | --- | --- |
 | GET | `/operator/orders?tab=pending\|confirmed\|completed` 🧳 | Заявки: тур, туристов, имя покупателя («Айдар Н.»), `operatorAmountKzt`, `operatorDeadlineAt` |
-| GET | `/operator/orders/{id}` 🧳 | Детали. Данные туристов — только после `confirmed`, просмотр пишется в журнал |
+| GET | `/operator/orders/{id}` 🧳 | Детали заказа. Паспортные данные оператор получает в чате |
 | POST | `/operator/orders/{id}/confirm` 🧳 | Подтвердить. Ошибка `DEADLINE_PASSED` |
 | POST | `/operator/orders/{id}/reject` 🧳 | `{ reason }` — отказ, автоматический возврат |
 | POST | `/operator/orders/{id}/cancel` 🧳 | `{ reason }` — отмена подтверждённой брони, открывает спор |
