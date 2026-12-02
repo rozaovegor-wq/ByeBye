@@ -9,6 +9,7 @@ import { prisma } from '../db.js';
 import { requireAdmin } from '../lib/auth.js';
 import { AppError, notFound } from '../lib/errors.js';
 import { hashPassword, verifyPassword } from '../lib/crypto.js';
+import { limit } from '../lib/rateLimit.js';
 import { parse } from '../lib/validation.js';
 import { signAccessToken } from '../lib/tokens.js';
 import { generateTotpSecret, otpauthUrl, verifyTotp } from '../lib/totp.js';
@@ -28,7 +29,7 @@ const idParam = z.object({ id: z.string().uuid() });
 export async function adminRoutes(app: FastifyInstance) {
   // ─── Вход ────────────────────────────────────────────────────────
 
-  app.post('/auth/login', { config: { rateLimit: { max: 10, timeWindow: '15 minutes' } } }, async (req) => {
+  app.post('/auth/login', { config: limit(10, '15 minutes') }, async (req) => {
     const b = parse(z.object({ email: z.string().email(), password: z.string().min(1), totp: z.string().regex(/^\d{6}$/).optional() }), req.body);
     const admin = await prisma.adminUser.findUnique({ where: { email: b.email.toLowerCase() } });
     if (!admin || admin.disabled || !verifyPassword(b.password, admin.passwordHash)) throw new AppError('ADMIN_LOGIN_FAILED', 401);

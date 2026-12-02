@@ -1,0 +1,35 @@
+name: API tests
+
+on:
+  push:
+    paths: ['apps/api/**', 'package-lock.json', '.github/workflows/api.yml']
+  pull_request:
+    paths: ['apps/api/**', 'package-lock.json', '.github/workflows/api.yml']
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: byebye
+          POSTGRES_PASSWORD: byebye
+          POSTGRES_DB: byebye_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U byebye" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql://byebye:byebye@localhost:5432/byebye_test
+      DATABASE_URL: postgresql://byebye:byebye@localhost:5432/byebye_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx prisma generate
+        working-directory: apps/api
+      - run: npm run typecheck -w apps/api
+      - run: npm test -w apps/api

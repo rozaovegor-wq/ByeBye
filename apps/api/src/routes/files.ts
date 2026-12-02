@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { prisma } from '../db.js';
 import { optionalUser, requireAdmin, requireUser } from '../lib/auth.js';
 import { AppError, notFound } from '../lib/errors.js';
+import { limit } from '../lib/rateLimit.js';
 import { parse } from '../lib/validation.js';
 import { audit } from '../services/audit.js';
 import { fileUrl, readFileContent, saveUpload } from '../services/files.js';
@@ -17,7 +18,7 @@ async function adminOrNull(req: FastifyRequest) {
 
 export async function fileRoutes(app: FastifyInstance) {
   /** Загрузка файла: multipart/form-data, поле file, параметр ?purpose=tour_photo|operator_document|chat_attachment */
-  app.post('/uploads', { config: { rateLimit: { max: 120, timeWindow: '1 hour' } } }, async (req) => {
+  app.post('/uploads', { config: limit(120, '1 hour') }, async (req) => {
     const user = await requireUser(req);
     const { purpose } = parse(z.object({ purpose: z.enum(['tour_photo', 'operator_document', 'chat_attachment']) }), req.query);
     const part = await req.file();

@@ -1,3 +1,4 @@
+import { limit } from '../lib/rateLimit.js';
 import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
 import { prisma } from '../db.js';
@@ -34,7 +35,7 @@ export async function issueSession(userId: string, device?: string) {
 export async function authRoutes(app: FastifyInstance) {
   app.post(
     '/auth/otp/request',
-    { config: { rateLimit: { max: 20, timeWindow: '1 hour' } } },
+    { config: limit(20, '1 hour') },
     async (req) => {
       const body = parse(z.object({ phone: z.string() }), req.body);
       const phone = normalizePhone(body.phone);
@@ -58,7 +59,7 @@ export async function authRoutes(app: FastifyInstance) {
     },
   );
 
-  app.post('/auth/otp/verify', { config: { rateLimit: { max: 30, timeWindow: '1 hour' } } }, async (req) => {
+  app.post('/auth/otp/verify', { config: limit(30, '1 hour') }, async (req) => {
     const body = parse(
       z.object({ phone: z.string(), code: z.string().regex(/^\d{4}$/), termsAccepted: z.boolean().optional(), device: z.string().max(200).optional() }),
       req.body,

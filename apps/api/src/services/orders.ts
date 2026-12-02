@@ -233,8 +233,9 @@ async function onPaymentHeld(paymentId: string) {
     const payment = await tx.payment.findUniqueOrThrow({ where: { id: paymentId } });
     const order = await lockOrder(tx, payment.orderId);
     if (order.status !== 'created') {
-      // Деньги заблокировались, когда заказ уже закрыт (например, истекли 15 минут) — сразу снимаем холд.
-      if (payment.status === 'pending') {
+      // Деньги заблокировались, когда заказ уже закрыт (например, истекли 15 минут) — сразу снимаем холд,
+      // иначе они так и останутся заблокированными на карте покупателя.
+      if (payment.status === 'pending' || payment.status === 'failed') {
         await tx.payment.update({ where: { id: payment.id }, data: { status: 'released' } });
         lateHold = payment.providerPaymentId;
       }

@@ -5,6 +5,7 @@ import { prisma } from '../db.js';
 import { requireUser } from '../lib/auth.js';
 import { AppError, notFound } from '../lib/errors.js';
 import { renderSystemMessage, type Lang } from '../lib/i18n.js';
+import { limit } from '../lib/rateLimit.js';
 import { parse } from '../lib/validation.js';
 import { isoDate } from '../lib/time.js';
 import { claimFiles } from '../services/files.js';
@@ -163,7 +164,7 @@ export async function chatRoutes(app: FastifyInstance) {
     };
   });
 
-  app.post('/chats/:id/messages', { config: { rateLimit: { max: 120, timeWindow: '1 minute' } } }, async (req) => {
+  app.post('/chats/:id/messages', { config: limit(120, '1 minute') }, async (req) => {
     const user = await requireUser(req);
     const { id } = parse(z.object({ id: z.string().uuid() }), req.params);
     const b = parse(

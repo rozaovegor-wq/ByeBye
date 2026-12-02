@@ -6,7 +6,7 @@
 
 - REST + JSON, базовый адрес `/api/v1`. Чат и живые статусы — WebSocket `/ws`.
 - Авторизация мобильного приложения: `Authorization: Bearer <access_token>` (срок 15 минут) + обновление по refresh-токену (30 дней).
-- Админка: отдельный вход `/api/admin/v1/auth/*`, сессия в защищённой cookie, двухфакторная проверка.
+- Админка: отдельный вход `/api/admin/v1/auth/login` → токен сотрудника (`Authorization: Bearer`, 12 часов), двухфакторная проверка кодом из приложения-аутентификатора.
 - Язык ответа: заголовок `Accept-Language: kz | ru | en`. Названия городов, направлений и системные сообщения приходят на этом языке.
 - Деньги — целые числа в тенге (`416000`), даты — ISO 8601 в UTC.
 - Списки — постраничные: `?cursor=…&limit=20`, в ответе `{ items: [...], nextCursor: "…" | null }`.
@@ -96,7 +96,7 @@
 | POST | `/orders` 👤 | `{ tourId, travelers, expectedTotalKzt, firstTravelerName, paymentMethod: "card" \| "kaspi" \| "apple_pay" \| "google_pay" }` + `Idempotency-Key`. Создаёт заказ `created` и платёж. Ответ `{ order, payment: { redirectUrl } }` — страница оплаты провайдера. Ошибки `TOUR_UNAVAILABLE`, `NOT_ENOUGH_SEATS`, `PRICE_CHANGED` (с новой ценой) |
 | GET | `/orders?tab=upcoming\|past` 👤 | Мои заказы |
 | GET | `/orders/{id}` 👤 | Детали: статус, таймер `operatorDeadlineAt`, суммы, туристы, тур, `canReview` |
-| POST | `/orders/{id}/review` 👤 | `{ rating, tags, text }`. Ошибки `ORDER_NOT_COMPLETED`, `REVIEW_EXISTS` |
+| POST | `/orders/{id}/review` 👤 | `{ rating: 1–5, tags: ["as_described", "fast_reply", "polite", "helpful"], text? }`. Ошибки `ORDER_NOT_COMPLETED`, `REVIEW_EXISTS` |
 
 После возврата с платёжной страницы приложение открывает экран «Оплата прошла» и следит за статусом заказа через WebSocket (событие `order.updated`).
 
@@ -104,13 +104,15 @@
 
 | Метод | Путь | Описание |
 | --- | --- | --- |
-| GET | `/chats` 👤 | Список: собеседник, контекст (тур/заказ), последнее сообщение, `unreadCount`. Для оператора — его чаты с покупателями |
+| GET | `/chats?as=buyer\|operator` 👤 | Список: собеседник, контекст (тур/заказ), последнее сообщение, `unreadCount`. `as=operator` — чаты компании с покупателями |
+| GET | `/chats/{id}` 👤 | Один чат с шапкой (тур или заказ) |
 | POST | `/chats` 👤 | `{ operatorId, tourId? }` → найти или создать чат («Написать оператору») |
 | GET | `/chats/support` 👤 | Чат поддержки (создаётся при первом обращении) |
 | GET | `/chats/{id}/messages?before=…` 👤 | История, постранично |
-| POST | `/chats/{id}/messages` 👤 | `{ text?, attachmentIds? }` |
+| POST | `/chats/{id}/messages` 👤 | `{ text?, fileIds? }` — файлы сначала загружаются через `/uploads?purpose=chat_attachment` |
 | POST | `/chats/{id}/read` 👤 | Отметить прочитанным |
-| POST | `/uploads` 👤 | Загрузка файла (вложение чата, фото тура, документ оператора) → `{ uploadId }`. Тип назначения в параметре `purpose` |
+| POST | `/uploads?purpose=tour_photo\|operator_document\|chat_attachment` 👤 | Загрузка файла (multipart, поле `file`, до 10 МБ; JPEG, PNG, WebP, HEIC, PDF) → `{ id, url }`. Документы и вложения чата хранятся зашифрованными |
+| GET | `/files/{id}` | Выдача файла с проверкой прав: фото туров — всем, документы — оператору и админке, вложения — участникам чата и админке (с записью в журнал) |
 
 ### WebSocket `/ws`
 Подключение с access-токеном. События от сервера:
@@ -126,7 +128,7 @@
 | Метод | Путь | Описание |
 | --- | --- | --- |
 | POST | `/operator/application` 👤 | `{ companyName, bin }` → черновик заявки. Ошибка `BIN_INVALID`, `BIN_TAKEN` |
-| PUT | `/operator/application/documents/{kind}` 👤 | `{ uploadId, validUntil? }`; `kind`: `registration`, `license`, `insurance`, `bank_details` |
+| PUT | `/operator/application/documents/{kind}` 👤 | `{ fileId, validUntil? }`; `kind`: `registration`, `license`, `insurance`, `bank_details`. Так же загружается новый полис у работающего оператора |
 | POST | `/operator/application/submit` 👤 | `{ offerAccepted: true }`. Ошибка `DOCUMENTS_MISSING` |
 | GET | `/operator` 👤 | Статус заявки или кабинета, документы со статусами, статистика, предупреждения (полис) |
 
@@ -155,7 +157,7 @@
   "operatorPriceKzt": 400000,
   "seatsTotal": 5,
   "offerValidUntil": "2026-12-02T13:00:00Z",
-  "photoUploadIds": ["…", "…"]
+  "photoFileIds": ["…", "…"]
 }
 ```
 
@@ -176,7 +178,7 @@
 | --- | --- | --- |
 | POST | `/webhooks/payments/{provider}` | Уведомления о платеже. Проверка подписи, идемпотентная обработка: `held` → заказ `awaiting_operator`, резерв мест, таймер; `failed` → `payment_failed`; `refunded` → обновить платёж |
 
-Платёжный модуль — интерфейс с методами `createHold`, `capture`, `release`, `refund`, `payout`. В разработке используется заглушка `mock`, которая имитирует страницу оплаты и уведомления.
+Платёжный модуль — интерфейс с методами `createPayment` (холд), `capture`, `release`, `refund`, `payout` (`apps/api/src/providers/payments.ts`). В разработке используется заглушка `mock`: страница оплаты `/api/v1/mock-pay/{paymentId}` с кнопками «Оплатить» и «Отказ банка» присылает серверу подписанное уведомление так же, как настоящий провайдер. В продакшене эта страница отключена.
 
 ## 11. Админка (`/api/admin/v1`)
 
@@ -205,3 +207,7 @@
 | GET | `/users?phone=…`, POST `/users/{id}/block` | Пользователи |
 | GET | `/audit-log` | Журнал действий |
 | GET / PATCH | `/settings` | Ставка сбора, сроки (только роль `admin`) |
+| POST | `/documents/{id}/approve`, `/documents/{id}/reject` | Проверка нового документа работающего оператора (например, продлённого полиса) |
+| POST | `/payouts/{id}/release` | Снять удержание с выплаты и отправить её |
+| POST | `/reviews/{id}/hide` | Скрыть или вернуть отзыв |
+| POST | `/auth/2fa/setup`, `/auth/2fa/enable` | Включение двухфакторной проверки |

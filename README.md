@@ -9,5 +9,8 @@
 - `docs/api.md` — описание API.
 - `prototype/` — прототип из 20 экранов на трёх языках.
 
+## Код
+- `apps/api/` — сервер (этап 2). Как запустить — `apps/api/README.md`.
+
 ## Технологии
 Приложение — React Native (Expo), сервер — Node.js + TypeScript + PostgreSQL, админка — React. Всё на TypeScript.

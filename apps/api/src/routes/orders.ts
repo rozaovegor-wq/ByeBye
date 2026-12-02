@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { prisma } from '../db.js';
 import { requireUser } from '../lib/auth.js';
 import { AppError, notFound } from '../lib/errors.js';
+import { limit } from '../lib/rateLimit.js';
 import { parse } from '../lib/validation.js';
 import { createOrder, orderInclude, quote, serializeOrder } from '../services/orders.js';
 import { recalcOperatorRating } from '../services/stats.js';
@@ -17,7 +18,7 @@ export async function orderRoutes(app: FastifyInstance) {
   });
 
   /** Бронирование: создаёт заказ и платёж, возвращает ссылку на страницу оплаты. Нужен заголовок Idempotency-Key. */
-  app.post('/orders', { config: { rateLimit: { max: 30, timeWindow: '1 hour' } } }, async (req) => {
+  app.post('/orders', { config: limit(30, '1 hour') }, async (req) => {
     const user = await requireUser(req);
     const key = req.headers['idempotency-key'];
     if (typeof key !== 'string' || key.length < 8 || key.length > 100) throw new AppError('VALIDATION', 400, { header: 'Idempotency-Key' });
