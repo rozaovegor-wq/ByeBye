@@ -93,7 +93,7 @@
 | Метод | Путь | Описание |
 | --- | --- | --- |
 | POST | `/orders/quote` 👤 | `{ tourId, travelers }` → актуальная цена и итог. Используется на экране бронирования |
-| POST | `/orders` 👤 | `{ tourId, travelers, expectedTotalKzt, firstTravelerName, paymentMethod: "card" | "kaspi" | "apple_pay" | "google_pay" }` + `Idempotency-Key`. Создаёт заказ `created` и платёж. Ответ `{ order, payment: { redirectUrl } }` — страница оплаты провайдера. Ошибки `TOUR_UNAVAILABLE`, `NOT_ENOUGH_SEATS`, `PRICE_CHANGED` (с новой ценой) |
+| POST | `/orders` 👤 | `{ tourId, travelers, expectedTotalKzt, firstTravelerName, paymentMethod: "card" \| "kaspi" \| "apple_pay" \| "google_pay" }` + `Idempotency-Key`. Создаёт заказ `created` и платёж. Ответ `{ order, payment: { redirectUrl } }` — страница оплаты провайдера. Ошибки `TOUR_UNAVAILABLE`, `NOT_ENOUGH_SEATS`, `PRICE_CHANGED` (с новой ценой) |
 | GET | `/orders?tab=upcoming\|past` 👤 | Мои заказы |
 | GET | `/orders/{id}` 👤 | Детали: статус, таймер `operatorDeadlineAt`, суммы, туристы, тур, `canReview` |
 | POST | `/orders/{id}/review` 👤 | `{ rating, tags, text }`. Ошибки `ORDER_NOT_COMPLETED`, `REVIEW_EXISTS` |
