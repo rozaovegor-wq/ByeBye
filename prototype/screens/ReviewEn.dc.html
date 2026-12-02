@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Post-trip review</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+textarea{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; color: #1B2733; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+<sc-if value="{{form}}" hint-placeholder-val="{{ true }}">
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column">
+
+<div style="flex: none; padding: 20px 20px 8px; display: flex; align-items: center; gap: 12px">
+<a href="MyOrdersEn.dc.html" aria-label="Back to orders" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #D5E3F1; background: #FFFFFF; color: #1B2733; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>
+</a>
+<h1 style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.01em">How was your trip?</h1>
+</div>
+
+<div style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 20px">
+
+<div style="background: #F3F8FD; border-radius: 16px; padding: 12px 14px; display: flex; gap: 12px; align-items: center">
+<div style="width: 48px; height: 48px; border-radius: 12px; overflow: hidden; position: relative; background: #CFE4F8; flex: none">
+<svg aria-hidden="true" viewBox="0 0 350 148" preserveAspectRatio="xMidYMid slice" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%"><rect width="350" height="148" fill="#D3E5F7"></rect><circle cx="300" cy="30" r="14" fill="#FFD9A8"></circle><rect y="112" width="350" height="36" fill="#8FBDE6"></rect><rect x="100" y="44" width="40" height="68" fill="#F3F8FD" stroke="#B7CBE0"></rect><rect x="194" y="34" width="44" height="78" fill="#F3F8FD" stroke="#B7CBE0"></rect><rect x="150" y="16" width="34" height="96" fill="#FFFFFF" stroke="#B7CBE0"></rect><rect x="165" y="4" width="4" height="12" fill="#B7CBE0"></rect></svg>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<span style="font-size: 15px; font-weight: 600">Dubai, UAE</span>
+<span style="font-size: 12px; color: #5B6B7B">Nov 10–15 · operator [Operator name]</span>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px; align-items: center">
+<span style="font-size: 16px; font-weight: 600">Rate the operator</span>
+<div style="display: flex; gap: 4px">
+<sc-for list="{{stars}}" as="s" hint-placeholder-count="5">
+<sc-if value="{{s.filled}}" hint-placeholder-val="{{ false }}">
+<button aria-label="{{ s.label }}" onClick="{{ s.pick }}" style="width: 48px; height: 48px; border: none; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="#F2A900" stroke="#F2A900" stroke-width="1.5" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+</button>
+</sc-if>
+<sc-if value="{{s.empty}}" hint-placeholder-val="{{ true }}">
+<button aria-label="{{ s.label }}" onClick="{{ s.pick }}" style="width: 48px; height: 48px; border: none; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#B7CBE0" stroke-width="1.5" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+</button>
+</sc-if>
+</sc-for>
+</div>
+<span aria-live="polite" style="font-size: 14px; color: #5B6B7B">{{ratingLabel}}</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 15px; font-weight: 600">What you liked</span>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<sc-for list="{{tags}}" as="g" hint-placeholder-count="4">
+<sc-if value="{{g.active}}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ g.pick }}" style="height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #1F6FD1; background: #E6F0FB; color: #134C94; font-size: 14px; font-weight: 600; cursor: pointer">{{g.name}}</button>
+</sc-if>
+<sc-if value="{{g.inactive}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{ g.pick }}" style="height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #D5E3F1; background: #FFFFFF; color: #1B2733; font-size: 14px; font-weight: 500; cursor: pointer">{{g.name}}</button>
+</sc-if>
+</sc-for>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="text" style="font-size: 15px; font-weight: 600">Tell us more</label>
+<textarea id="text" rows="4" placeholder="What went well, what could be better" value="{{text}}" onInput="{{ setText }}" style="box-sizing: border-box; width: 100%; border-radius: 16px; border: 1px solid #C5D7EA; background: #FFFFFF; padding: 14px 16px; font-size: 15px; line-height: 1.4; color: #1B2733; resize: none"></textarea>
+<span style="font-size: 12px; line-height: 1.45; color: #5B6B7B">Your review appears on the operator profile. Only tours paid through the app can be reviewed.</span>
+</div>
+</div>
+
+<div style="flex: none; background: #FFFFFF; border-top: 1px solid #E3EDF7; padding: 12px 20px 20px">
+<sc-if value="{{canSend}}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ send }}" style="width: 100%; height: 52px; border-radius: 26px; border: none; background: #1F6FD1; color: #FFFFFF; font-size: 16px; font-weight: 600; cursor: pointer">Submit review</button>
+</sc-if>
+<sc-if value="{{cannotSend}}" hint-placeholder-val="{{ true }}">
+<button disabled="{{ true }}" style="width: 100%; height: 52px; border-radius: 26px; border: none; background: #D5E3F1; color: #3E4F60; font-size: 16px; font-weight: 600">Choose a rating first</button>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 0 32px; text-align: center">
+<div style="width: 72px; height: 72px; border-radius: 36px; background: #E5F4EC; color: #17603C; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"></path></svg>
+</div>
+<h2 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em">Thanks for your review!</h2>
+<span style="font-size: 15px; line-height: 1.45; color: #5B6B7B">It helps other travellers choose a reliable operator.</span>
+<a href="MyOrdersEn.dc.html" style="margin-top: 8px; height: 52px; padding: 0 32px; border-radius: 26px; background: #1F6FD1; color: #FFFFFF; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center">To my orders</a>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { rating: 0, picked: [], text: '', sent: false };
+}
+renderVals() {
+const r = this.state.rating;
+const picked = this.state.picked;
+const labels = ['Choose a rating', 'Terrible', 'Poor', 'Okay', 'Good', 'Excellent'];
+const tagNames = ['As described', 'Replied fast', 'Polite', 'Helpful'];
+return {
+form: !this.state.sent,
+done: this.state.sent,
+ratingLabel: labels[r],
+stars: [1, 2, 3, 4, 5].map((i) => ({
+filled: i <= r,
+empty: i > r,
+label: 'Rating ' + i + ' of 5',
+pick: () => this.setState({ rating: i })
+})),
+tags: tagNames.map((n) => ({
+name: n,
+active: picked.indexOf(n) >= 0,
+inactive: picked.indexOf(n) < 0,
+pick: () => this.setState({
+picked: picked.indexOf(n) >= 0 ? picked.filter((x) => x !== n) : picked.concat([n])
+})
+})),
+text: this.state.text,
+setText: (e) => this.setState({ text: e.target.value }),
+canSend: r > 0,
+cannotSend: r === 0,
+send: () => this.setState({ sent: true })
+};
+}
+}
+</script>
+</body>
+</html>

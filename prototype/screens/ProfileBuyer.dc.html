@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Профиль покупателя</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; color: #1B2733; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+<div style="flex: 1; min-height: 0; overflow-y: auto; padding: 24px 20px; display: flex; flex-direction: column; gap: 22px">
+
+<div style="display: flex; align-items: center; gap: 16px">
+<div style="width: 64px; height: 64px; border-radius: 32px; background: #E6F0FB; color: #134C94; font-size: 24px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none">А</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h1 style="margin: 0; font-size: 22px; font-weight: 700">Айдар</h1>
+<span style="font-size: 14px; color: #5B6B7B">+7 700 123 45 67</span>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<a href="MyOrders.dc.html" style="background: #F3F8FD; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 22px; font-weight: 700">3</span>
+<span style="font-size: 12px; color: #5B6B7B">поездки через приложение</span>
+</a>
+<a href="Favorites.dc.html" style="background: #F3F8FD; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 22px; font-weight: 700">3</span>
+<span style="font-size: 12px; color: #5B6B7B">тура в избранном</span>
+</a>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">Уведомления</h2>
+<div style="border: 1px solid #E3EDF7; border-radius: 18px; padding: 0 16px">
+<label style="display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 56px; border-bottom: 1px solid #E3EDF7; cursor: pointer">
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 500">Новые горящие туры</span><span style="font-size: 12px; color: #5B6B7B">Из Алматы, по вашим фильтрам</span></span>
+<input type="checkbox" checked style="width: 22px; height: 22px; accent-color: #1F6FD1; margin: 0">
+</label>
+<label style="display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 56px; border-bottom: 1px solid #E3EDF7; cursor: pointer">
+<span style="font-size: 15px; font-weight: 500">Снижение цены в избранном</span>
+<input type="checkbox" checked style="width: 22px; height: 22px; accent-color: #1F6FD1; margin: 0">
+</label>
+<label style="display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 56px; cursor: pointer">
+<span style="font-size: 15px; font-weight: 500">Статус брони и сообщения</span>
+<input type="checkbox" checked style="width: 22px; height: 22px; accent-color: #1F6FD1; margin: 0">
+</label>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">Настройки</h2>
+<div style="border: 1px solid #E3EDF7; border-radius: 18px; padding: 0 16px">
+<a href="Filters.dc.html" style="display: flex; justify-content: space-between; align-items: center; min-height: 52px; border-bottom: 1px solid #E3EDF7; font-size: 15px">Город вылета<span style="color: #5B6B7B">Алматы ›</span></a>
+<a href="ProfileBuyer.dc.html" style="display: flex; justify-content: space-between; align-items: center; min-height: 52px; border-bottom: 1px solid #E3EDF7; font-size: 15px">Туристы для быстрой брони<span style="color: #5B6B7B">›</span></a>
+<a href="ProfileBuyer.dc.html" style="display: flex; justify-content: space-between; align-items: center; min-height: 52px; border-bottom: 1px solid #E3EDF7; font-size: 15px">Способы оплаты<span style="color: #5B6B7B">›</span></a>
+<div style="display: flex; justify-content: space-between; align-items: center; min-height: 52px; font-size: 15px">Язык<span style="display: flex; gap: 4px; padding: 3px; border: 1px solid #D5E3F1; border-radius: 22px"><a href="ProfileBuyerKz.dc.html" style="min-width: 44px; height: 36px; padding: 0 10px; box-sizing: border-box; border-radius: 18px; color: #1B2733; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center">KZ</a><span aria-current="true" style="min-width: 44px; height: 36px; padding: 0 10px; box-sizing: border-box; border-radius: 18px; background: #1F6FD1; color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center">RU</span><a href="ProfileBuyerEn.dc.html" style="min-width: 44px; height: 36px; padding: 0 10px; box-sizing: border-box; border-radius: 18px; color: #1B2733; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center">EN</a></span></div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">Помощь</h2>
+<div style="border: 1px solid #E3EDF7; border-radius: 18px; padding: 0 16px">
+<a href="ChatList.dc.html" style="display: flex; justify-content: space-between; align-items: center; min-height: 52px; border-bottom: 1px solid #E3EDF7; font-size: 15px">Написать в поддержку<span style="color: #5B6B7B">›</span></a>
+<a href="ProfileBuyer.dc.html" style="display: flex; justify-content: space-between; align-items: center; min-height: 52px; border-bottom: 1px solid #E3EDF7; font-size: 15px">Правила возврата<span style="color: #5B6B7B">›</span></a>
+<a href="ProfileBuyer.dc.html" style="display: flex; justify-content: space-between; align-items: center; min-height: 52px; font-size: 15px">Условия использования<span style="color: #5B6B7B">›</span></a>
+</div>
+</div>
+
+<a href="OpOnboarding.dc.html" style="background: #E6F0FB; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 15px; font-weight: 600; color: #134C94">Вы туроператор?</span>
+<span style="font-size: 13px; line-height: 1.45; color: #1B2733">Размещайте горящие туры бесплатно. Зарегистрируйтесь как продавец ›</span>
+</a>
+
+<a href="Start.dc.html" style="height: 48px; border-radius: 24px; border: 1px solid #D5E3F1; color: #3E4F60; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center">Выйти</a>
+</div>
+
+<nav aria-label="Основное меню" style="height: 76px; flex: none; background: #FFFFFF; border-top: 1px solid #E3EDF7; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 0 8px">
+<a href="Main.dc.html" style="color: #5B6B7B; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 500">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>
+Горящие
+</a>
+<a href="Favorites.dc.html" style="color: #5B6B7B; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 500">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+Избранное
+</a>
+<a href="MyOrders.dc.html" style="color: #5B6B7B; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 500">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+Заказы
+</a>
+<a href="ChatList.dc.html" style="color: #5B6B7B; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 500">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+Чаты
+</a>
+<a href="ProfileBuyer.dc.html" style="color: #1F6FD1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 600">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"></path></svg>
+Профиль
+</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

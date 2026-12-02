@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Чат с оператором</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+input{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; color: #1B2733; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+<div style="flex: none; padding: 20px 20px 12px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #E3EDF7">
+<a href="ChatList.dc.html" aria-label="Назад к чатам" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #D5E3F1; background: #FFFFFF; color: #1B2733; display: flex; align-items: center; justify-content: center; flex: none">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>
+</a>
+<div style="width: 44px; height: 44px; border-radius: 22px; background: #E6F0FB; color: #134C94; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none">О</div>
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<span style="font-size: 16px; font-weight: 600">[Название оператора]</span>
+<span style="font-size: 12px; color: #5B6B7B">Проверен платформой · ★ 4,8</span>
+</div>
+</div>
+
+<div style="flex: none; padding: 12px 20px 0">
+<div style="background: #F3F8FD; border-radius: 16px; padding: 10px 12px; display: flex; gap: 12px; align-items: center">
+<div style="width: 48px; height: 48px; border-radius: 12px; overflow: hidden; position: relative; background: #CFE4F8; flex: none">
+<svg aria-hidden="true" viewBox="0 0 64 64" preserveAspectRatio="xMidYMid slice" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%"><rect width="64" height="64" fill="#CFE4F8"></rect><rect y="34" width="64" height="30" fill="#F3E6D3"></rect><rect x="8" y="14" width="48" height="26" rx="2" fill="#FFFFFF"></rect><rect x="13" y="19" width="7" height="5" rx="1" fill="#7FB2E5"></rect><rect x="24" y="19" width="7" height="5" rx="1" fill="#7FB2E5"></rect><rect x="35" y="19" width="7" height="5" rx="1" fill="#7FB2E5"></rect><rect x="46" y="19" width="7" height="5" rx="1" fill="#7FB2E5"></rect><rect x="13" y="28" width="7" height="5" rx="1" fill="#7FB2E5"></rect><rect x="24" y="28" width="7" height="5" rx="1" fill="#7FB2E5"></rect><rect x="35" y="28" width="7" height="5" rx="1" fill="#7FB2E5"></rect><rect x="46" y="28" width="7" height="5" rx="1" fill="#7FB2E5"></rect><rect x="14" y="46" width="36" height="9" rx="4.5" fill="#6FB1EC"></rect></svg>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<span style="font-size: 14px; font-weight: 600">Анталья, Турция</span>
+<span style="font-size: 12px; color: #5B6B7B">5–12 декабря · 2 туриста · 832 000 ₸</span>
+</div>
+</div>
+</div>
+
+<div style="flex: 1; min-height: 0; overflow-y: auto; padding: 16px 20px; display: flex; flex-direction: column; gap: 12px">
+<span style="align-self: center; background: #E5F4EC; color: #17603C; font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 999px">Бронь подтверждена оператором</span>
+
+<sc-for list="{{messages}}" as="msg" hint-placeholder-count="3">
+<sc-if value="{{msg.op}}" hint-placeholder-val="{{ true }}">
+<div style="align-self: flex-start; max-width: 78%; display: flex; flex-direction: column; gap: 4px">
+<div style="background: #F3F8FD; color: #1B2733; border-radius: 18px 18px 18px 6px; padding: 10px 14px; font-size: 15px; line-height: 1.4">{{msg.text}}</div>
+<span style="font-size: 11px; color: #5B6B7B; padding-left: 4px">{{msg.time}}</span>
+</div>
+</sc-if>
+<sc-if value="{{msg.me}}" hint-placeholder-val="{{ false }}">
+<div style="align-self: flex-end; max-width: 78%; display: flex; flex-direction: column; gap: 4px; align-items: flex-end">
+<div style="background: #1F6FD1; color: #FFFFFF; border-radius: 18px 18px 6px 18px; padding: 10px 14px; font-size: 15px; line-height: 1.4">{{msg.text}}</div>
+<span style="font-size: 11px; color: #5B6B7B; padding-right: 4px">{{msg.time}}</span>
+</div>
+</sc-if>
+</sc-for>
+</div>
+
+<div style="flex: none; padding: 8px 20px 0">
+<span style="font-size: 12px; line-height: 1.4; color: #5B6B7B">Договаривайтесь только в этом чате: так сделка остаётся под защитой платформы.</span>
+</div>
+
+<div style="flex: none; padding: 10px 20px 20px; display: flex; gap: 10px; align-items: center">
+<label for="msg" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Сообщение оператору</label>
+<input id="msg" type="text" placeholder="Напишите сообщение" value="{{draft}}" onInput="{{ setDraft }}" style="flex: 1; min-width: 0; height: 48px; box-sizing: border-box; border-radius: 24px; border: 1px solid #C5D7EA; background: #FFFFFF; padding: 0 18px; font-size: 15px; color: #1B2733">
+<button aria-label="Отправить" onClick="{{ send }}" style="width: 48px; height: 48px; border-radius: 24px; border: none; background: #1F6FD1; color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer; flex: none">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg>
+</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = {
+draft: '',
+sent: []
+};
+}
+renderVals() {
+const base = [
+{ text: 'Здравствуйте! Бронь пришла, подтверждаю. Сейчас вышлю детали по вылету.', time: '10:12', op: true, me: false },
+{ text: 'Спасибо! А трансфер из аэропорта в отель включён?', time: '10:14', op: false, me: true },
+{ text: 'Да, трансфер аэропорт — отель — аэропорт входит в стоимость.', time: '10:15', op: true, me: false }
+];
+const extra = this.state.sent.map((t) => ({ text: t, time: 'сейчас', op: false, me: true }));
+return {
+messages: base.concat(extra),
+draft: this.state.draft,
+setDraft: (e) => this.setState({ draft: e.target.value }),
+send: () => {
+const t = this.state.draft.trim();
+if (t === '') return;
+this.setState({ sent: this.state.sent.concat([t]), draft: '' });
+}
+};
+}
+}
+</script>
+</body>
+</html>

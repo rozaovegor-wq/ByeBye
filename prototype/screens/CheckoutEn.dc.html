@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Booking and payment</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+input{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; color: #1B2733; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+<div style="flex: none; padding: 20px 20px 8px; display: flex; align-items: center; gap: 12px">
+<a href="TourEn.dc.html" aria-label="Back to tour" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #D5E3F1; background: #FFFFFF; color: #1B2733; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>
+</a>
+<h1 style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.01em">Booking</h1>
+</div>
+
+<div style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 20px">
+
+<div style="background: #FFFFFF; border: 1px solid #E3EDF7; border-radius: 20px; padding: 14px; display: flex; gap: 14px; align-items: center">
+<div style="width: 64px; height: 64px; border-radius: 14px; background: #CFE4F8; flex: none; position: relative; overflow: hidden"><svg aria-hidden="true" viewBox="0 0 64 64" preserveAspectRatio="xMidYMid slice" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%"><rect width="64" height="64" fill="#CFE4F8"/><rect y="34" width="64" height="30" fill="#F3E6D3"/><rect x="8" y="14" width="48" height="26" rx="2" fill="#FFFFFF"/><rect x="13" y="19" width="7" height="5" rx="1" fill="#7FB2E5"/><rect x="24" y="19" width="7" height="5" rx="1" fill="#7FB2E5"/><rect x="35" y="19" width="7" height="5" rx="1" fill="#7FB2E5"/><rect x="46" y="19" width="7" height="5" rx="1" fill="#7FB2E5"/><rect x="13" y="28" width="7" height="5" rx="1" fill="#7FB2E5"/><rect x="24" y="28" width="7" height="5" rx="1" fill="#7FB2E5"/><rect x="35" y="28" width="7" height="5" rx="1" fill="#7FB2E5"/><rect x="46" y="28" width="7" height="5" rx="1" fill="#7FB2E5"/><rect x="14" y="46" width="36" height="9" rx="4.5" fill="#6FB1EC"/></svg></div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 16px; font-weight: 600">Antalya, Turkey</span>
+<span style="font-size: 13px; color: #5B6B7B">Dec 5–12 · 7 nights · all inclusive</span>
+</div>
+</div>
+
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 16px; font-weight: 600">Travellers</span>
+<span style="font-size: 13px; color: #5B6B7B">How many are travelling</span>
+</div>
+<div style="display: flex; align-items: center; gap: 12px">
+<button aria-label="Remove traveller" onClick="{{ dec }}" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #D5E3F1; background: #FFFFFF; color: #1B2733; font-size: 20px; cursor: pointer">−</button>
+<span aria-live="polite" style="min-width: 20px; text-align: center; font-size: 18px; font-weight: 600">{{guests}}</span>
+<button aria-label="Add traveller" onClick="{{ inc }}" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #D5E3F1; background: #FFFFFF; color: #1B2733; font-size: 20px; cursor: pointer">+</button>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">Lead traveller details</h2>
+<label for="fio" style="font-size: 13px; color: #5B6B7B">Full name as in passport</label>
+<input id="fio" type="text" placeholder="For example, Aidar Nurlanov" style="height: 48px; box-sizing: border-box; border-radius: 14px; border: 1px solid #C5D7EA; background: #FFFFFF; padding: 0 16px; font-size: 15px; color: #1B2733">
+<span style="font-size: 12px; color: #5B6B7B">The operator sees passport details only after payment</span>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #E3EDF7; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">Price</h2>
+<div style="display: flex; justify-content: space-between; font-size: 14px">
+<span style="color: #5B6B7B">Tour, {{guests}} × 416 000 ₸</span>
+<span>{{total}} ₸</span>
+</div>
+<div style="height: 1px; background: #E3EDF7"></div>
+<div style="display: flex; justify-content: space-between; font-size: 17px; font-weight: 700">
+<span>Total to pay</span>
+<span>{{total}} ₸</span>
+</div>
+</div>
+
+<div style="background: #E6F0FB; border-radius: 16px; padding: 14px 16px; font-size: 13px; line-height: 1.45; color: #123F7A">
+Your payment is held until the operator confirms the booking. If the operator declines or does not confirm in time, you are refunded automatically.
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">Payment method</h2>
+<label style="display: flex; align-items: center; gap: 12px; min-height: 52px; box-sizing: border-box; border-radius: 14px; border: 1.5px solid #1F6FD1; background: #FFFFFF; padding: 0 16px; font-size: 15px; font-weight: 500; cursor: pointer">
+<input type="radio" name="pay" checked style="width: 20px; height: 20px; accent-color: #1F6FD1; margin: 0">
+Bank card
+</label>
+</div>
+</div>
+
+<div style="flex: none; background: #FFFFFF; border-top: 1px solid #E3EDF7; padding: 12px 20px 20px">
+<a href="SuccessEn.dc.html" style="width: 100%; height: 52px; border-radius: 26px; background: #D4401A; color: #FFFFFF; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center">Pay {{total}} ₸</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { guests: 2 };
+}
+renderVals() {
+const n = this.state.guests;
+const fmt = (v) => v.toLocaleString('ru-RU');
+return {
+guests: n,
+total: fmt(416000 * n),
+dec: () => this.setState({ guests: Math.max(1, n - 1) }),
+inc: () => this.setState({ guests: Math.min(6, n + 1) })
+};
+}
+}
+</script>
+</body>
+</html>

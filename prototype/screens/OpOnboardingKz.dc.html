@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>Оператор: тіркелу</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+input{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; color: #1B2733; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+<sc-if value="{{form}}" hint-placeholder-val="{{ true }}">
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column">
+<div style="flex: none; padding: 20px 20px 8px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 12px">
+<a href="ProfileBuyerKz.dc.html" aria-label="Артқа" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #D5E3F1; background: #FFFFFF; color: #1B2733; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>
+</a>
+<h1 style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.01em">Сатушы болу</h1>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="height: 6px; border-radius: 3px; background: #E3EDF7; overflow: hidden"><div style="height: 6px; border-radius: 3px; background: #1F6FD1; width: {{progress}}"></div></div>
+<span style="font-size: 12px; color: #5B6B7B">Жүктелген құжаттар: {{doneCount}} / 4</span>
+</div>
+</div>
+
+<div style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="company" style="font-size: 13px; color: #5B6B7B">Компания атауы</label>
+<input id="company" type="text" placeholder="Құжаттардағыдай" style="height: 48px; box-sizing: border-box; border-radius: 14px; border: 1px solid #C5D7EA; background: #FFFFFF; padding: 0 16px; font-size: 15px; color: #1B2733">
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="bin" style="font-size: 13px; color: #5B6B7B">БСН</label>
+<input id="bin" type="text" inputmode="numeric" placeholder="12 сан" style="height: 48px; box-sizing: border-box; border-radius: 14px; border: 1px solid #C5D7EA; background: #FFFFFF; padding: 0 16px; font-size: 15px; color: #1B2733">
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">Құжаттар</h2>
+<sc-for list="{{docs}}" as="d" hint-placeholder-count="4">
+<div style="border: 1px solid #E3EDF7; border-radius: 16px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<span style="font-size: 14px; font-weight: 600">{{d.name}}</span>
+<span style="font-size: 12px; color: #5B6B7B">{{d.hint}}</span>
+</div>
+<sc-if value="{{d.done}}" hint-placeholder-val="{{ false }}">
+<span style="background: #E5F4EC; color: #17603C; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; white-space: nowrap">Жүктелді</span>
+</sc-if>
+<sc-if value="{{d.todo}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{ d.upload }}" style="height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid #1F6FD1; background: #FFFFFF; color: #1F6FD1; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap">Жүктеу</button>
+</sc-if>
+</div>
+</sc-for>
+</div>
+
+<label style="display: flex; gap: 12px; align-items: flex-start; cursor: pointer">
+<input type="checkbox" style="width: 22px; height: 22px; accent-color: #1F6FD1; margin: 2px 0 0; flex: none">
+<span style="font-size: 13px; line-height: 1.45; color: #1B2733">[Оферта шартын] қабылдаймын: жариялау тегін, расталған турды болдырмасам, сатып алушыға толық соманы қайтарамын.</span>
+</label>
+</div>
+
+<div style="flex: none; border-top: 1px solid #E3EDF7; padding: 12px 20px 20px">
+<sc-if value="{{ready}}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ submit }}" style="width: 100%; height: 52px; border-radius: 26px; border: none; background: #1F6FD1; color: #FFFFFF; font-size: 16px; font-weight: 600; cursor: pointer">Тексеруге жіберу</button>
+</sc-if>
+<sc-if value="{{notReady}}" hint-placeholder-val="{{ true }}">
+<button disabled="{{ true }}" style="width: 100%; height: 52px; border-radius: 26px; border: none; background: #D5E3F1; color: #3E4F60; font-size: 16px; font-weight: 600">Барлық құжатты жүктеңіз</button>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 0 32px; text-align: center">
+<div style="width: 80px; height: 80px; border-radius: 40px; background: #E6F0FB; color: #1F6FD1; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+</div>
+<h2 style="margin: 0; font-size: 24px; font-weight: 700">Құжаттар тексерілуде</h2>
+<span style="font-size: 15px; line-height: 1.45; color: #5B6B7B">Біз оларды [тексеру мерзімі] ішінде тексеріп, хабарлама жібереміз. Содан кейін турларды жариялай аласыз.</span>
+<a href="OrdersOpKz.dc.html" style="margin-top: 8px; height: 52px; padding: 0 28px; border-radius: 26px; background: #1F6FD1; color: #FFFFFF; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center">Оператор кабинетін ашу</a>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { done: [true, false, false, false], sent: false };
+}
+renderVals() {
+const s = this.state;
+const list = [
+{ name: 'Компанияны тіркеу туралы куәлік', hint: 'PDF немесе фото' },
+{ name: 'Туроператорлық қызметке құқық', hint: 'Лицензия немесе хабарлама' },
+{ name: 'Туристі сақтандыру полисі', hint: 'Жарамды, аяқталу күнімен' },
+{ name: 'Төлем деректемелері', hint: 'Банктен анықтама' }
+];
+const n = s.done.filter((x) => x).length;
+return {
+form: !s.sent,
+sent: s.sent,
+doneCount: n,
+progress: (n * 25) + '%',
+ready: n === 4,
+notReady: n < 4,
+submit: () => this.setState({ sent: true }),
+docs: list.map((d, i) => ({
+name: d.name,
+hint: d.hint,
+done: s.done[i],
+todo: !s.done[i],
+upload: () => { const next = s.done.slice(); next[i] = true; this.setState({ done: next }); }
+}))
+};
+}
+}
+</script>
+</body>
+</html>

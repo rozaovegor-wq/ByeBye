@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Главная: горящие туры</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; color: #1B2733; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+<div style="padding: 24px 20px 12px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 13px; color: #5B6B7B">Вылет из</span>
+<span style="font-size: 26px; font-weight: 700; letter-spacing: -0.02em">{{city}}</span>
+</div>
+<a href="Filters.dc.html" aria-label="Поиск и фильтры" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #D5E3F1; background: #FFFFFF; color: #1B2733; display: flex; align-items: center; justify-content: center;">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>
+</a>
+</div>
+<div style="display: flex; gap: 8px; overflow-x: auto">
+<sc-for list="{{cities}}" as="c" hint-placeholder-count="3">
+<sc-if value="{{c.active}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{ c.pick }}" style="height: 44px; padding: 0 18px; border-radius: 22px; border: 1px solid #1F6FD1; background: #1F6FD1; color: #FFFFFF; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap">{{c.name}}</button>
+</sc-if>
+<sc-if value="{{c.inactive}}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ c.pick }}" style="height: 44px; padding: 0 18px; border-radius: 22px; border: 1px solid #D5E3F1; background: #FFFFFF; color: #1B2733; font-size: 14px; font-weight: 500; cursor: pointer; white-space: nowrap">{{c.name}}</button>
+</sc-if>
+</sc-for>
+<button style="height: 44px; padding: 0 18px; border-radius: 22px; border: 1px dashed #B7CBE0; background: transparent; color: #5B6B7B; font-size: 14px; font-weight: 500; cursor: pointer; white-space: nowrap">Другой город</button>
+</div>
+</div>
+
+<div style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.01em">Горящие предложения из {{city}}</h2>
+<span style="font-size: 13px; color: #5B6B7B">Цена окончательная, без доплат при оплате</span>
+</div>
+
+<a href="Tour.dc.html" style="display: block">
+<article style="background: #FFFFFF; border: 1px solid #E3EDF7; border-radius: 20px; overflow: hidden">
+<div style="height: 148px; background: #DCEBFA; position: relative; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" viewBox="0 0 350 148" preserveAspectRatio="xMidYMid slice" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%"><rect width="350" height="148" fill="#CFE4F8"/><g transform="translate(0,0)"><circle cx="290" cy="34" r="16" fill="#FFD9A8"/><rect y="88" width="350" height="22" fill="#9CC7EC"/><rect y="106" width="350" height="42" fill="#F3E6D3"/><rect x="70" y="44" width="150" height="62" rx="4" fill="#FFFFFF"/><rect x="220" y="66" width="70" height="40" rx="3" fill="#F2F7FD"/><rect x="70" y="64" width="150" height="3" fill="#E3EDF7"/><rect x="82" y="54" width="12" height="8" rx="1" fill="#7FB2E5"/><rect x="104" y="54" width="12" height="8" rx="1" fill="#7FB2E5"/><rect x="126" y="54" width="12" height="8" rx="1" fill="#7FB2E5"/><rect x="148" y="54" width="12" height="8" rx="1" fill="#7FB2E5"/><rect x="170" y="54" width="12" height="8" rx="1" fill="#7FB2E5"/><rect x="192" y="54" width="12" height="8" rx="1" fill="#7FB2E5"/><rect x="70" y="80" width="150" height="3" fill="#E3EDF7"/><rect x="82" y="70" width="12" height="8" rx="1" fill="#7FB2E5"/><rect x="104" y="70" width="12" height="8" rx="1" fill="#7FB2E5"/><rect x="126" y="70" width="12" height="8" rx="1" fill="#7FB2E5"/><rect x="148" y="70" width="12" height="8" rx="1" fill="#7FB2E5"/><rect x="170" y="70" width="12" height="8" rx="1" fill="#7FB2E5"/><rect x="192" y="70" width="12" height="8" rx="1" fill="#7FB2E5"/><rect x="70" y="96" width="150" height="3" fill="#E3EDF7"/><rect x="82" y="86" width="12" height="8" rx="1" fill="#7FB2E5"/><rect x="104" y="86" width="12" height="8" rx="1" fill="#7FB2E5"/><rect x="126" y="86" width="12" height="8" rx="1" fill="#7FB2E5"/><rect x="148" y="86" width="12" height="8" rx="1" fill="#7FB2E5"/><rect x="170" y="86" width="12" height="8" rx="1" fill="#7FB2E5"/><rect x="192" y="86" width="12" height="8" rx="1" fill="#7FB2E5"/><rect x="232" y="76" width="12" height="8" rx="1" fill="#9CC7EC"/><rect x="252" y="76" width="12" height="8" rx="1" fill="#9CC7EC"/><rect x="272" y="76" width="12" height="8" rx="1" fill="#9CC7EC"/><rect x="232" y="92" width="12" height="8" rx="1" fill="#9CC7EC"/><rect x="252" y="92" width="12" height="8" rx="1" fill="#9CC7EC"/><rect x="272" y="92" width="12" height="8" rx="1" fill="#9CC7EC"/><rect x="100" y="118" width="110" height="20" rx="10" fill="#6FB1EC"/><rect x="112" y="124" width="60" height="3" rx="1.5" fill="#A9D0F2"/><path d="M44 106L47 70" stroke="#8A6A4F" stroke-width="3" fill="none"/><path d="M47 70q-20-2-28 10q16-8 28-10z" fill="#4F9A6C"/><path d="M47 70q20-2 28 10q-16-8-28-10z" fill="#4F9A6C"/><path d="M47 70q-4-16-18-18q12 6 18 18z" fill="#5BAA7A"/><path d="M47 70q4-16 18-18q-12 6-18 18z" fill="#5BAA7A"/><path d="M312 106L315 70" stroke="#8A6A4F" stroke-width="3" fill="none"/><path d="M315 70q-20-2-28 10q16-8 28-10z" fill="#4F9A6C"/><path d="M315 70q20-2 28 10q-16-8-28-10z" fill="#4F9A6C"/><path d="M315 70q-4-16-18-18q12 6 18 18z" fill="#5BAA7A"/><path d="M315 70q4-16 18-18q-12 6-18 18z" fill="#5BAA7A"/></g></svg>
+<span style="position: absolute; top: 12px; left: 12px; background: #D4401A; color: #FFFFFF; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px">Осталось 3 места</span>
+</div>
+<div style="padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+<span style="font-size: 17px; font-weight: 600">Анталья, Турция</span>
+<span style="font-size: 13px; color: #5B6B7B; white-space: nowrap">7 ночей</span>
+</div>
+<span style="font-size: 13px; color: #5B6B7B">Вылет 5 декабря · всё включено · отель 5★</span>
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding-top: 4px">
+<div style="display: flex; flex-direction: column">
+<span style="font-size: 22px; font-weight: 700; letter-spacing: -0.01em">416 000 ₸</span>
+<span style="font-size: 12px; color: #5B6B7B">за человека</span>
+</div>
+<span style="font-size: 12px; color: #5B6B7B; text-align: right">Оператор · ★ 4,8 · 126 туров</span>
+</div>
+</div>
+</article>
+</a>
+
+<a href="Tour.dc.html" style="display: block">
+<article style="background: #FFFFFF; border: 1px solid #E3EDF7; border-radius: 20px; overflow: hidden">
+<div style="height: 148px; background: #E8F1FB; position: relative; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" viewBox="0 0 350 148" preserveAspectRatio="xMidYMid slice" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%"><rect width="350" height="148" fill="#DCEBFA"/><circle cx="60" cy="36" r="14" fill="#FFD9A8"/><rect y="84" width="350" height="24" fill="#8FC0EA"/><rect y="104" width="350" height="44" fill="#F1E2CC"/><rect x="110" y="64" width="170" height="42" fill="#FBF3E6"/><rect x="106" y="60" width="178" height="6" rx="2" fill="#E7D3B5"/><path d="M180 60a15 15 0 0 1 30 0z" fill="#FBF3E6"/><rect x="193" y="38" width="4" height="8" fill="#E7D3B5"/><rect x="124" y="76" width="14" height="22" rx="7" fill="#6EA8DD"/><rect x="148" y="76" width="14" height="22" rx="7" fill="#6EA8DD"/><rect x="172" y="76" width="14" height="22" rx="7" fill="#6EA8DD"/><rect x="196" y="76" width="14" height="22" rx="7" fill="#6EA8DD"/><rect x="220" y="76" width="14" height="22" rx="7" fill="#6EA8DD"/><rect x="244" y="76" width="14" height="22" rx="7" fill="#6EA8DD"/><ellipse cx="200" cy="126" rx="62" ry="11" fill="#6FB1EC"/><ellipse cx="184" cy="123" rx="26" ry="2.5" fill="#A9D0F2"/><rect x="59" y="104" width="2.5" height="18" fill="#8A6A4F"/><path d="M44 106a17 12 0 0 1 34 0z" fill="#FFFFFF"/><rect x="305" y="110" width="26" height="6" rx="3" fill="#FFFFFF"/></svg>
+<span style="position: absolute; top: 12px; left: 12px; background: #FDEBE4; color: #A12E0E; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px">До 2 декабря, 18:00</span>
+</div>
+<div style="padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+<span style="font-size: 17px; font-weight: 600">Шарм-эль-Шейх, Египет</span>
+<span style="font-size: 13px; color: #5B6B7B; white-space: nowrap">7 ночей</span>
+</div>
+<span style="font-size: 13px; color: #5B6B7B">Вылет 8 декабря · всё включено · отель 4★</span>
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding-top: 4px">
+<div style="display: flex; flex-direction: column">
+<span style="font-size: 22px; font-weight: 700; letter-spacing: -0.01em">291 200 ₸</span>
+<span style="font-size: 12px; color: #5B6B7B">за человека</span>
+</div>
+<span style="font-size: 12px; color: #5B6B7B; text-align: right">Оператор · ★ 4,6 · 58 туров</span>
+</div>
+</div>
+</article>
+</a>
+
+<a href="Tour.dc.html" style="display: block">
+<article style="background: #FFFFFF; border: 1px solid #E3EDF7; border-radius: 20px; overflow: hidden">
+<div style="height: 148px; background: #D3E5F7; position: relative; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" viewBox="0 0 350 148" preserveAspectRatio="xMidYMid slice" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%"><rect width="350" height="148" fill="#D3E5F7"/><circle cx="300" cy="30" r="14" fill="#FFD9A8"/><rect y="112" width="350" height="36" fill="#8FBDE6"/><rect x="56" y="64" width="34" height="48" fill="#F3F8FD" stroke="#B7CBE0"/><rect x="61" y="72" width="24" height="2" fill="#D5E3F1"/><rect x="61" y="82" width="24" height="2" fill="#D5E3F1"/><rect x="61" y="92" width="24" height="2" fill="#D5E3F1"/><rect x="61" y="102" width="24" height="2" fill="#D5E3F1"/><rect x="100" y="44" width="40" height="68" fill="#F3F8FD" stroke="#B7CBE0"/><rect x="105" y="52" width="30" height="2" fill="#D5E3F1"/><rect x="105" y="62" width="30" height="2" fill="#D5E3F1"/><rect x="105" y="72" width="30" height="2" fill="#D5E3F1"/><rect x="105" y="82" width="30" height="2" fill="#D5E3F1"/><rect x="105" y="92" width="30" height="2" fill="#D5E3F1"/><rect x="105" y="102" width="30" height="2" fill="#D5E3F1"/><rect x="194" y="34" width="44" height="78" fill="#F3F8FD" stroke="#B7CBE0"/><rect x="199" y="42" width="34" height="2" fill="#D5E3F1"/><rect x="199" y="52" width="34" height="2" fill="#D5E3F1"/><rect x="199" y="62" width="34" height="2" fill="#D5E3F1"/><rect x="199" y="72" width="34" height="2" fill="#D5E3F1"/><rect x="199" y="82" width="34" height="2" fill="#D5E3F1"/><rect x="199" y="92" width="34" height="2" fill="#D5E3F1"/><rect x="199" y="102" width="34" height="2" fill="#D5E3F1"/><rect x="244" y="58" width="36" height="54" fill="#F3F8FD" stroke="#B7CBE0"/><rect x="249" y="66" width="26" height="2" fill="#D5E3F1"/><rect x="249" y="76" width="26" height="2" fill="#D5E3F1"/><rect x="249" y="86" width="26" height="2" fill="#D5E3F1"/><rect x="249" y="96" width="26" height="2" fill="#D5E3F1"/><rect x="249" y="106" width="26" height="2" fill="#D5E3F1"/><rect x="290" y="76" width="30" height="36" fill="#F3F8FD" stroke="#B7CBE0"/><rect x="295" y="84" width="20" height="2" fill="#D5E3F1"/><rect x="295" y="94" width="20" height="2" fill="#D5E3F1"/><rect x="295" y="104" width="20" height="2" fill="#D5E3F1"/><rect x="150" y="16" width="34" height="96" fill="#FFFFFF" stroke="#B7CBE0"/><rect x="165" y="4" width="4" height="12" fill="#B7CBE0"/><rect x="156" y="26" width="22" height="2" fill="#D5E3F1"/><rect x="156" y="35" width="22" height="2" fill="#D5E3F1"/><rect x="156" y="44" width="22" height="2" fill="#D5E3F1"/><rect x="156" y="53" width="22" height="2" fill="#D5E3F1"/><rect x="156" y="62" width="22" height="2" fill="#D5E3F1"/><rect x="156" y="71" width="22" height="2" fill="#D5E3F1"/><rect x="156" y="80" width="22" height="2" fill="#D5E3F1"/><rect x="156" y="89" width="22" height="2" fill="#D5E3F1"/><rect x="156" y="98" width="22" height="2" fill="#D5E3F1"/><rect x="150" y="112" width="34" height="3" fill="#FFFFFF"/></svg>
+<span style="position: absolute; top: 12px; left: 12px; background: #D4401A; color: #FFFFFF; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px">Осталось 2 места</span>
+</div>
+<div style="padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+<span style="font-size: 17px; font-weight: 600">Дубай, ОАЭ</span>
+<span style="font-size: 13px; color: #5B6B7B; white-space: nowrap">5 ночей</span>
+</div>
+<span style="font-size: 13px; color: #5B6B7B">Вылет 10 декабря · завтраки · отель 4★</span>
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding-top: 4px">
+<div style="display: flex; flex-direction: column">
+<span style="font-size: 22px; font-weight: 700; letter-spacing: -0.01em">364 000 ₸</span>
+<span style="font-size: 12px; color: #5B6B7B">за человека</span>
+</div>
+<span style="font-size: 12px; color: #5B6B7B; text-align: right">Новый продавец</span>
+</div>
+</div>
+</article>
+</a>
+</div>
+
+<nav aria-label="Основное меню" style="height: 76px; flex: none; background: #FFFFFF; border-top: 1px solid #E3EDF7; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 0 8px">
+<button style="border: none; background: transparent; color: #1F6FD1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 600; cursor: pointer">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>
+Горящие
+</button>
+<a href="Favorites.dc.html" style="border: none; background: transparent; color: #5B6B7B; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 500; cursor: pointer">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+Избранное
+</a>
+<a href="MyOrders.dc.html" style="border: none; background: transparent; color: #5B6B7B; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 500; cursor: pointer">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+Заказы
+</a>
+<a href="ChatList.dc.html" style="border: none; background: transparent; color: #5B6B7B; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 500; cursor: pointer">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+Чаты
+</a>
+<a href="ProfileBuyer.dc.html" style="border: none; background: transparent; color: #5B6B7B; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 500; cursor: pointer">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"></path></svg>
+Профиль
+</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { city: 'Алматы' };
+}
+renderVals() {
+const names = ['Алматы', 'Астана', 'Шымкент'];
+const city = this.state.city;
+return {
+city: city,
+cities: names.map((n) => ({
+name: n,
+active: n === city,
+inactive: n !== city,
+pick: () => this.setState({ city: n })
+}))
+};
+}
+}
+</script>
+</body>
+</html>

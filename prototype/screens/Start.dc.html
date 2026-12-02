@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Старт: выбор роли</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; color: #1B2733; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+<div style="flex: none; height: 340px; background: #FFFFFF; position: relative; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 8px; box-sizing: border-box">
+<img src="/_blob/50924a6f37ef368839157e97c025133d" alt="ByeBye" style="width: 260px; height: 260px; object-fit: contain">
+
+<div role="group" aria-label="{{t.langLabel}}" style="position: absolute; top: 16px; right: 16px; display: flex; padding: 4px; gap: 4px; border-radius: 26px; background: #FFFFFF; border: 1px solid #D5E3F1">
+<sc-for list="{{langs}}" as="l" hint-placeholder-count="3">
+<sc-if value="{{l.active}}" hint-placeholder-val="{{ false }}">
+<button aria-pressed="true" style="width: 52px; height: 44px; border-radius: 22px; border: none; background: #1F6FD1; color: #FFFFFF; font-size: 14px; font-weight: 700; cursor: pointer">{{l.code}}</button>
+</sc-if>
+<sc-if value="{{l.inactive}}" hint-placeholder-val="{{ true }}">
+<button aria-pressed="false" onClick="{{ l.pick }}" style="width: 52px; height: 44px; border-radius: 22px; border: none; background: transparent; color: #1B2733; font-size: 14px; font-weight: 600; cursor: pointer">{{l.code}}</button>
+</sc-if>
+</sc-for>
+</div>
+</div>
+
+<div lang="{{lang}}" style="flex: 1; min-height: 0; padding: 28px 24px 24px; display: flex; flex-direction: column; gap: 14px">
+<h1 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; text-align: center">{{t.title}}</h1>
+<span style="font-size: 14px; line-height: 1.45; color: #5B6B7B; text-align: center">{{t.sub}}</span>
+<div style="flex: 1"></div>
+<sc-if value="{{kz}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<a href="LoginKz.dc.html" style="height: 56px; border-radius: 28px; background: #1F6FD1; color: #FFFFFF; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{t.buyer}}</a>
+<a href="OpOnboardingKz.dc.html" style="height: 56px; border-radius: 28px; border: 1px solid #1F6FD1; background: #FFFFFF; color: #1F6FD1; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{t.operator}}</a>
+<a href="AdminKz.dc.html" style="height: 44px; border-radius: 22px; color: #5B6B7B; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{t.admin}}</a>
+</div>
+</sc-if>
+<sc-if value="{{ru}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<a href="Login.dc.html" style="height: 56px; border-radius: 28px; background: #1F6FD1; color: #FFFFFF; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{t.buyer}}</a>
+<a href="OpOnboarding.dc.html" style="height: 56px; border-radius: 28px; border: 1px solid #1F6FD1; background: #FFFFFF; color: #1F6FD1; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{t.operator}}</a>
+<a href="Admin.dc.html" style="height: 44px; border-radius: 22px; color: #5B6B7B; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{t.admin}}</a>
+</div>
+</sc-if>
+<sc-if value="{{en}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<a href="LoginEn.dc.html" style="height: 56px; border-radius: 28px; background: #1F6FD1; color: #FFFFFF; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{t.buyer}}</a>
+<a href="OpOnboardingEn.dc.html" style="height: 56px; border-radius: 28px; border: 1px solid #1F6FD1; background: #FFFFFF; color: #1F6FD1; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{t.operator}}</a>
+<a href="AdminEn.dc.html" style="height: 44px; border-radius: 22px; color: #5B6B7B; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{t.admin}}</a>
+</div>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { lang: 'ru' };
+}
+renderVals() {
+const texts = {
+kz: {
+langLabel: 'Тіл',
+title: 'Тексерілген операторлардың ыстық турлары',
+sub: 'Прототип: қосымшаны кім ретінде қарайтыныңызды таңдаңыз.',
+buyer: 'Мен сатып алушымын',
+operator: 'Мен туроператормын',
+admin: 'Платформаның әкімші панелі'
+},
+ru: {
+langLabel: 'Язык',
+title: 'Горящие туры от проверенных операторов',
+sub: 'Прототип: выберите, за кого пройти приложение.',
+buyer: 'Я покупатель',
+operator: 'Я туроператор',
+admin: 'Админ-панель платформы'
+},
+en: {
+langLabel: 'Language',
+title: 'Last-minute tours from verified operators',
+sub: 'Prototype: choose a role to explore the app.',
+buyer: 'I am a traveller',
+operator: 'I am a tour operator',
+admin: 'Platform admin panel'
+}
+};
+const lang = this.state.lang;
+return {
+lang: lang === 'kz' ? 'kk' : lang,
+t: texts[lang],
+kz: lang === 'kz',
+ru: lang === 'ru',
+en: lang === 'en',
+langs: [['kz', 'KZ'], ['ru', 'RU'], ['en', 'EN']].map((p) => ({
+code: p[1],
+active: lang === p[0],
+inactive: lang !== p[0],
+pick: () => this.setState({ lang: p[0] })
+}))
+};
+}
+}
+</script>
+</body>
+</html>

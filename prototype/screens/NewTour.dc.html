@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Оператор: новый тур</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+input{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; color: #1B2733; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+<div style="flex: none; padding: 20px 20px 8px; display: flex; align-items: center; gap: 12px">
+<a href="OrdersOp.dc.html" aria-label="Назад к заявкам" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #D5E3F1; background: #FFFFFF; color: #1B2733; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>
+</a>
+<h1 style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.01em">Новый горящий тур</h1>
+</div>
+
+<div style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 20px">
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">Фото отеля</h2>
+<div style="display: flex; gap: 10px">
+<div style="width: 72px; height: 72px; border-radius: 14px; overflow: hidden; position: relative; background: #CFE4F8; flex: none">
+<svg aria-hidden="true" viewBox="0 0 64 64" preserveAspectRatio="xMidYMid slice" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%"><rect width="64" height="64" fill="#CFE4F8"></rect><rect y="34" width="64" height="30" fill="#F3E6D3"></rect><rect x="8" y="14" width="48" height="26" rx="2" fill="#FFFFFF"></rect><rect x="13" y="19" width="7" height="5" rx="1" fill="#7FB2E5"></rect><rect x="24" y="19" width="7" height="5" rx="1" fill="#7FB2E5"></rect><rect x="35" y="19" width="7" height="5" rx="1" fill="#7FB2E5"></rect><rect x="46" y="19" width="7" height="5" rx="1" fill="#7FB2E5"></rect><rect x="13" y="28" width="7" height="5" rx="1" fill="#7FB2E5"></rect><rect x="24" y="28" width="7" height="5" rx="1" fill="#7FB2E5"></rect><rect x="35" y="28" width="7" height="5" rx="1" fill="#7FB2E5"></rect><rect x="46" y="28" width="7" height="5" rx="1" fill="#7FB2E5"></rect><rect x="14" y="46" width="36" height="9" rx="4.5" fill="#6FB1EC"></rect></svg>
+</div>
+<div style="width: 72px; height: 72px; border-radius: 14px; overflow: hidden; position: relative; background: #CFE4F8; flex: none">
+<svg aria-hidden="true" viewBox="0 0 84 64" preserveAspectRatio="xMidYMid slice" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%"><rect width="84" height="64" fill="#CFE4F8"></rect><rect y="34" width="84" height="30" fill="#F3E6D3"></rect><rect x="10" y="40" width="64" height="16" rx="8" fill="#6FB1EC"></rect><rect x="18" y="45" width="30" height="3" rx="1.5" fill="#A9D0F2"></rect><rect x="60" y="14" width="2" height="22" fill="#8A6A4F"></rect><path d="M48 18a14 9 0 0 1 28 0z" fill="#FFFFFF"></path><circle cx="16" cy="14" r="7" fill="#FFD9A8"></circle></svg>
+</div>
+<button aria-label="Добавить фото" style="width: 72px; height: 72px; border-radius: 14px; border: 1.5px dashed #B7CBE0; background: #F3F8FD; color: #1F6FD1; cursor: pointer; display: flex; align-items: center; justify-content: center; flex: none">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+</button>
+</div>
+<span style="font-size: 12px; color: #5B6B7B">Первое фото будет на карточке в ленте</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="dest" style="font-size: 13px; color: #5B6B7B">Направление</label>
+<input id="dest" type="text" value="Анталья, Турция" style="height: 48px; box-sizing: border-box; border-radius: 14px; border: 1px solid #C5D7EA; background: #FFFFFF; padding: 0 16px; font-size: 15px; color: #1B2733">
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="from" style="font-size: 13px; color: #5B6B7B">Город вылета</label>
+<input id="from" type="text" value="Алматы" style="height: 48px; box-sizing: border-box; border-radius: 14px; border: 1px solid #C5D7EA; background: #FFFFFF; padding: 0 16px; font-size: 15px; color: #1B2733">
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="d1" style="font-size: 13px; color: #5B6B7B">Дата вылета</label>
+<input id="d1" type="text" value="05.12.2026" style="height: 48px; box-sizing: border-box; border-radius: 14px; border: 1px solid #C5D7EA; background: #FFFFFF; padding: 0 16px; font-size: 15px; color: #1B2733; width: 100%">
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="d2" style="font-size: 13px; color: #5B6B7B">Дата возвращения</label>
+<input id="d2" type="text" value="12.12.2026" style="height: 48px; box-sizing: border-box; border-radius: 14px; border: 1px solid #C5D7EA; background: #FFFFFF; padding: 0 16px; font-size: 15px; color: #1B2733; width: 100%">
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 13px; color: #5B6B7B">Питание</span>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<sc-for list="{{meals}}" as="m" hint-placeholder-count="3">
+<sc-if value="{{m.active}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{ m.pick }}" style="height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #1F6FD1; background: #1F6FD1; color: #FFFFFF; font-size: 14px; font-weight: 600; cursor: pointer">{{m.name}}</button>
+</sc-if>
+<sc-if value="{{m.inactive}}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ m.pick }}" style="height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #D5E3F1; background: #FFFFFF; color: #1B2733; font-size: 14px; font-weight: 500; cursor: pointer">{{m.name}}</button>
+</sc-if>
+</sc-for>
+</div>
+</div>
+
+<div style="background: #F3F8FD; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<label for="price" style="font-size: 13px; color: #5B6B7B">Ваша цена за человека, ₸</label>
+<input id="price" type="text" inputmode="numeric" value="{{price}}" onInput="{{ setPrice }}" style="height: 52px; box-sizing: border-box; border-radius: 14px; border: 1px solid #C5D7EA; background: #FFFFFF; padding: 0 16px; font-size: 20px; font-weight: 600; color: #1B2733">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+<span style="font-size: 13px; color: #5B6B7B">Покупатель увидит</span>
+<span style="font-size: 18px; font-weight: 700">{{buyerPrice}} ₸</span>
+</div>
+<span style="font-size: 12px; line-height: 1.45; color: #5B6B7B">В эту цену уже добавлен сервисный сбор 4%. Вы получаете свою цену полностью: комиссию платит только покупатель, а публикация тура бесплатна.</span>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="seats" style="font-size: 13px; color: #5B6B7B">Мест в предложении</label>
+<input id="seats" type="text" inputmode="numeric" value="5" style="height: 48px; box-sizing: border-box; border-radius: 14px; border: 1px solid #C5D7EA; background: #FFFFFF; padding: 0 16px; font-size: 15px; color: #1B2733; width: 100%">
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="until" style="font-size: 13px; color: #5B6B7B">Действует до</label>
+<input id="until" type="text" value="02.12, 18:00" style="height: 48px; box-sizing: border-box; border-radius: 14px; border: 1px solid #C5D7EA; background: #FFFFFF; padding: 0 16px; font-size: 15px; color: #1B2733; width: 100%">
+</div>
+</div>
+<span style="font-size: 12px; color: #5B6B7B; margin-top: -8px">Предложение автоматически снимется, когда закончатся места или истечёт срок</span>
+</div>
+
+<div style="flex: none; background: #FFFFFF; border-top: 1px solid #E3EDF7; padding: 12px 20px 20px">
+<a href="OrdersOp.dc.html" style="height: 52px; border-radius: 26px; background: #1F6FD1; color: #FFFFFF; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center">Опубликовать тур</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { meal: 'Всё включено', price: '400000' };
+}
+renderVals() {
+const meal = this.state.meal;
+const digits = String(this.state.price).replace(/[^0-9]/g, '');
+const n = digits === '' ? 0 : parseInt(digits, 10);
+const fmt = (v) => v.toLocaleString('ru-RU');
+return {
+price: this.state.price,
+buyerPrice: fmt(Math.round(n * 1.04)),
+setPrice: (e) => this.setState({ price: e.target.value }),
+meals: ['Без питания', 'Завтраки', 'Всё включено'].map((name) => ({
+name: name,
+active: name === meal,
+inactive: name !== meal,
+pick: () => this.setState({ meal: name })
+}))
+};
+}
+}
+</script>
+</body>
+</html>

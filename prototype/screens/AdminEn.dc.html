@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin panel</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 1280px; height: 820px; box-sizing: border-box; background: #F7F9FB; color: #1B2733; font-family: Inter, system-ui, sans-serif; display: flex; overflow: hidden">
+
+<aside style="width: 232px; flex: none; background: #FFFFFF; border-right: 1px solid #E3EDF7; padding: 24px 16px; display: flex; flex-direction: column; gap: 4px">
+<span style="display: flex; align-items: center; gap: 10px; padding: 0 12px 20px"><img src="/_blob/4b519be319b60bac870d727d71976a80" alt="" style="width: 32px; height: 32px; object-fit: contain"><span style="font-size: 15px; font-weight: 700"><span style="color: #103E65">Bye<span style="color: #1F6FD1">Bye</span></span> · Admin</span></span>
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="5">
+<sc-if value="{{n.active}}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ n.pick }}" style="height: 44px; padding: 0 12px; border-radius: 12px; border: none; background: #E6F0FB; color: #134C94; font-size: 14px; font-weight: 600; text-align: left; display: flex; justify-content: space-between; align-items: center; cursor: pointer">{{n.name}}<span style="font-size: 12px">{{n.count}}</span></button>
+</sc-if>
+<sc-if value="{{n.inactive}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{ n.pick }}" style="height: 44px; padding: 0 12px; border-radius: 12px; border: none; background: transparent; color: #1B2733; font-size: 14px; font-weight: 500; text-align: left; display: flex; justify-content: space-between; align-items: center; cursor: pointer">{{n.name}}<span style="font-size: 12px; color: #5B6B7B">{{n.count}}</span></button>
+</sc-if>
+</sc-for>
+<div style="flex: 1"></div>
+<a href="StartEn.dc.html" style="height: 44px; padding: 0 12px; border-radius: 12px; color: #5B6B7B; font-size: 14px; font-weight: 600; display: flex; align-items: center">Leave admin panel</a>
+</aside>
+
+<main style="flex: 1; min-width: 0; padding: 28px 32px; display: flex; flex-direction: column; gap: 22px; overflow-y: auto">
+<div style="display: flex; justify-content: space-between; align-items: flex-end">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em">{{title}}</h1>
+<span style="font-size: 13px; color: #5B6B7B">Kazakhstan · sample data</span>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px">
+<div style="background: #FFFFFF; border: 1px solid #E3EDF7; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #5B6B7B">Tours sold this week</span><span style="font-size: 24px; font-weight: 700">[number]</span></div>
+<div style="background: #FFFFFF; border: 1px solid #E3EDF7; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #5B6B7B">4% service fees this week</span><span style="font-size: 24px; font-weight: 700">[amount] ₸</span></div>
+<div style="background: #FFFFFF; border: 1px solid #E3EDF7; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #5B6B7B">Active operators</span><span style="font-size: 24px; font-weight: 700">[number]</span></div>
+<div style="background: #FFFFFF; border: 1px solid #E3EDF7; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #5B6B7B">Bookings awaiting operator</span><span style="font-size: 24px; font-weight: 700; color: #A12E0E">[number]</span></div>
+</div>
+
+<sc-if value="{{tabOps}}" hint-placeholder-val="{{ true }}">
+<section style="background: #FFFFFF; border: 1px solid #E3EDF7; border-radius: 18px; overflow: hidden">
+<div style="display: grid; grid-template-columns: 2fr 1.4fr 2fr 1fr 220px; gap: 16px; padding: 12px 20px; font-size: 12px; font-weight: 600; color: #5B6B7B; border-bottom: 1px solid #E3EDF7">
+<span>Operator</span><span>Submitted</span><span>Documents</span><span>Status</span><span></span>
+</div>
+<sc-for list="{{ops}}" as="o" hint-placeholder-count="3">
+<div style="display: grid; grid-template-columns: 2fr 1.4fr 2fr 1fr 220px; gap: 16px; padding: 14px 20px; align-items: center; border-bottom: 1px solid #E3EDF7; font-size: 14px">
+<span style="font-weight: 600">{{o.name}}</span>
+<span style="color: #5B6B7B">{{o.date}}</span>
+<span style="color: #5B6B7B">{{o.docs}}</span>
+<span style="justify-self: start; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; {{o.badgeStyle}}">{{o.status}}</span>
+<sc-if value="{{o.pending}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; gap: 8px">
+<button onClick="{{ o.approve }}" style="height: 40px; padding: 0 14px; border-radius: 20px; border: none; background: #1F6FD1; color: #FFFFFF; font-size: 13px; font-weight: 600; cursor: pointer">Approve</button>
+<button onClick="{{ o.reject }}" style="height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid #D5E3F1; background: #FFFFFF; color: #1B2733; font-size: 13px; font-weight: 600; cursor: pointer">Decline</button>
+</div>
+</sc-if>
+<sc-if value="{{o.decided}}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ o.undo }}" style="justify-self: start; height: 40px; padding: 0 14px; border: none; background: transparent; color: #1F6FD1; font-size: 13px; font-weight: 600; cursor: pointer">Undo decision</button>
+</sc-if>
+</div>
+</sc-for>
+</section>
+</sc-if>
+
+<sc-if value="{{tabTours}}" hint-placeholder-val="{{ false }}">
+<section style="background: #FFFFFF; border: 1px solid #E3EDF7; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid #E3EDF7">
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">Sharm El Sheikh, Egypt · Dec 15–22</span><span style="font-size: 13px; color: #5B6B7B">[Operator name] · 2 photos · operator price 280 000 ₸</span></div>
+<div style="display: flex; gap: 8px"><button style="height: 40px; padding: 0 14px; border-radius: 20px; border: none; background: #1F6FD1; color: #FFFFFF; font-size: 13px; font-weight: 600; cursor: pointer">Publish</button><button style="height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid #D5E3F1; background: #FFFFFF; color: #1B2733; font-size: 13px; font-weight: 600; cursor: pointer">Send back for edits</button></div>
+</div>
+<span style="font-size: 13px; color: #5B6B7B">We check that photos match the hotel, dates and price are real, and inclusions are listed.</span>
+</section>
+</sc-if>
+
+<sc-if value="{{tabComplaints}}" hint-placeholder-val="{{ false }}">
+<section style="background: #FFFFFF; border: 1px solid #E3EDF7; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">Operator cancelled a confirmed booking</span><span style="font-size: 13px; color: #5B6B7B">Order No. [number] · traveller Madina K. · 291 200 ₸</span></div>
+<div style="display: flex; gap: 8px"><button style="height: 40px; padding: 0 14px; border-radius: 20px; border: none; background: #1F6FD1; color: #FFFFFF; font-size: 13px; font-weight: 600; cursor: pointer">Open chat</button><button style="height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid #D5E3F1; background: #FFFFFF; color: #1B2733; font-size: 13px; font-weight: 600; cursor: pointer">Deduct from payouts</button></div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{tabPayments}}" hint-placeholder-val="{{ false }}">
+<section style="background: #FFFFFF; border: 1px solid #E3EDF7; border-radius: 18px; padding: 20px; font-size: 14px; color: #5B6B7B">
+Payment list: traveller amount, operator share, 4% service fee, status (held, paid out, refunded). Manual refunds for disputed orders are also here.
+</section>
+</sc-if>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":820}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { tab: 'ops', decisions: {} };
+}
+renderVals() {
+const s = this.state;
+const tabs = [
+{ id: 'ops', name: 'Operator verification', count: '3' },
+{ id: 'tours', name: 'Tours in review', count: '1' },
+{ id: 'complaints', name: 'Complaints and disputes', count: '1' },
+{ id: 'payments', name: 'Payments and refunds', count: '' }
+];
+const titles = { ops: 'Operator verification', tours: 'Tours in review', complaints: 'Complaints and disputes', payments: 'Payments and refunds' };
+const list = [
+{ id: 'a', name: '[Operator 1]', date: 'Nov 30, 09:12', docs: '4 of 4 uploaded' },
+{ id: 'b', name: '[Operator 2]', date: 'Nov 29, 17:40', docs: '4 of 4, policy until [date]' },
+{ id: 'c', name: '[Operator 3]', date: 'Nov 29, 11:05', docs: '4 of 4 uploaded' }
+];
+const set = (id, v) => { const d = Object.assign({}, s.decisions); d[id] = v; this.setState({ decisions: d }); };
+return {
+title: titles[s.tab],
+tabOps: s.tab === 'ops',
+tabTours: s.tab === 'tours',
+tabComplaints: s.tab === 'complaints',
+tabPayments: s.tab === 'payments',
+nav: tabs.map((t) => ({ name: t.name, count: t.count, active: s.tab === t.id, inactive: s.tab !== t.id, pick: () => this.setState({ tab: t.id }) })),
+ops: list.map((o) => {
+const d = s.decisions[o.id];
+const status = d === 'ok' ? 'Approved' : d === 'no' ? 'Rejected' : 'Pending review';
+const badgeStyle = d === 'ok' ? 'background: #E5F4EC; color: #17603C' : d === 'no' ? 'background: #FDEBE4; color: #A12E0E' : 'background: #E6F0FB; color: #134C94';
+return {
+name: o.name, date: o.date, docs: o.docs, status: status, badgeStyle: badgeStyle,
+pending: !d, decided: !!d,
+approve: () => set(o.id, 'ok'),
+reject: () => set(o.id, 'no'),
+undo: () => set(o.id, undefined)
+};
+})
+};
+}
+}
+</script>
+</body>
+</html>

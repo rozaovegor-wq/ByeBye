@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Оператор: мои туры</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; color: #1B2733; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+<div style="flex: none; padding: 24px 20px 12px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 13px; color: #5B6B7B">[Название оператора]</span>
+<h1 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em">Мои туры</h1>
+</div>
+<a href="NewTour.dc.html" style="height: 44px; padding: 0 16px; border-radius: 22px; background: #1F6FD1; color: #FFFFFF; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+Новый тур
+</a>
+</div>
+
+<div style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 14px">
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<div style="background: #F3F8FD; border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 20px; font-weight: 700">2</span><span style="font-size: 11px; color: #5B6B7B">в продаже</span></div>
+<div style="background: #F3F8FD; border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 20px; font-weight: 700">1</span><span style="font-size: 11px; color: #5B6B7B">на модерации</span></div>
+<div style="background: #F3F8FD; border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 20px; font-weight: 700">1</span><span style="font-size: 11px; color: #5B6B7B">завершён</span></div>
+</div>
+
+<article style="border: 1px solid #E3EDF7; border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<span style="background: #E5F4EC; color: #17603C; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px">В продаже</span>
+<span style="font-size: 12px; color: #A12E0E; font-weight: 600">До 2 декабря, 18:00</span>
+</div>
+<span style="font-size: 16px; font-weight: 600">Анталья, Турция · 5–12 декабря</span>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; font-size: 12px; color: #5B6B7B">
+<span><b style="display: block; font-size: 15px; color: #1B2733">400 000 ₸</b>ваша цена</span>
+<span><b style="display: block; font-size: 15px; color: #1B2733">2 из 5</b>мест продано</span>
+<span><b style="display: block; font-size: 15px; color: #1B2733">48</b>просмотров</span>
+</div>
+<div style="display: flex; gap: 8px">
+<a href="NewTour.dc.html" style="flex: 1; height: 44px; border-radius: 22px; border: 1px solid #D5E3F1; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center">Изменить</a>
+<button style="flex: 1; height: 44px; border-radius: 22px; border: 1px solid #D5E3F1; background: #FFFFFF; color: #1B2733; font-size: 14px; font-weight: 600; cursor: pointer">Снять с продажи</button>
+</div>
+</article>
+
+<article style="border: 1px solid #E3EDF7; border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<span style="background: #E5F4EC; color: #17603C; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px">В продаже</span>
+<span style="font-size: 12px; color: #5B6B7B">До 6 декабря</span>
+</div>
+<span style="font-size: 16px; font-weight: 600">Дубай, ОАЭ · 10–15 декабря</span>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; font-size: 12px; color: #5B6B7B">
+<span><b style="display: block; font-size: 15px; color: #1B2733">350 000 ₸</b>ваша цена</span>
+<span><b style="display: block; font-size: 15px; color: #1B2733">0 из 4</b>мест продано</span>
+<span><b style="display: block; font-size: 15px; color: #1B2733">21</b>просмотр</span>
+</div>
+</article>
+
+<article style="border: 1px solid #E3EDF7; border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+<span style="align-self: flex-start; background: #E6F0FB; color: #134C94; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px">На модерации</span>
+<span style="font-size: 16px; font-weight: 600">Шарм-эль-Шейх, Египет · 15–22 декабря</span>
+<span style="font-size: 13px; color: #5B6B7B">Проверяем описание и фото. Обычно это занимает [срок].</span>
+</article>
+
+<article style="background: #F7F9FB; border: 1px solid #E3EDF7; border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+<span style="align-self: flex-start; background: #E3EDF7; color: #3E4F60; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px">Все места проданы</span>
+<span style="font-size: 16px; font-weight: 600; color: #3E4F60">Шарм-эль-Шейх, Египет · 8–15 декабря</span>
+<a href="NewTour.dc.html" style="height: 44px; border-radius: 22px; border: 1px solid #1F6FD1; color: #1F6FD1; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center">Повторить на другие даты</a>
+</article>
+</div>
+
+<nav aria-label="Меню оператора" style="height: 76px; flex: none; background: #FFFFFF; border-top: 1px solid #E3EDF7; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 0 8px">
+<a href="OrdersOp.dc.html" style="color: #5B6B7B; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 500">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path></svg>
+Заявки
+</a>
+<a href="OpTours.dc.html" style="color: #1F6FD1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 600">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"></path></svg>
+Туры
+</a>
+<a href="Payouts.dc.html" style="color: #5B6B7B; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 500">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg>
+Выплаты
+</a>
+<a href="Chat.dc.html" style="color: #5B6B7B; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 500">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+Чаты
+</a>
+<a href="ProfileOp.dc.html" style="color: #5B6B7B; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 500">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"></path></svg>
+Профиль
+</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

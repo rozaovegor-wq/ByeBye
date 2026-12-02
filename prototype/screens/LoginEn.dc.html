@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SMS login</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+input{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; color: #1B2733; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+<div style="flex: none; height: 300px; background: #CFE4F8; position: relative; overflow: hidden">
+<svg aria-hidden="true" viewBox="0 0 390 300" preserveAspectRatio="xMidYMid slice" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%"><rect width="390" height="300" fill="#CFE4F8"></rect><circle cx="300" cy="90" r="34" fill="#FFD9A8"></circle><rect y="196" width="390" height="40" fill="#9CC7EC"></rect><rect y="230" width="390" height="70" fill="#F3E6D3"></rect><path d="M60 236 L64 160" stroke="#8A6A4F" stroke-width="5" fill="none"></path><path d="M64 160q-34-4-48 18q28-14 48-18z" fill="#4F9A6C"></path><path d="M64 160q34-4 48 18q-28-14-48-18z" fill="#4F9A6C"></path><path d="M64 160q-6-28-30-32q20 10 30 32z" fill="#5BAA7A"></path><path d="M64 160q6-28 30-32q-20 10-30 32z" fill="#5BAA7A"></path><path d="M190 120 l40 -12 l-8 8 l24 2 l-4 6 l-20 -2 l-14 14 z" fill="#FFFFFF"></path></svg>
+<div style="position: absolute; left: 24px; bottom: 24px; display: flex; flex-direction: column; gap: 4px">
+<span style="display: flex; align-items: center; gap: 10px"><img src="/_blob/4b519be319b60bac870d727d71976a80" alt="" style="width: 44px; height: 44px; border-radius: 12px; background: #FFFFFF; object-fit: contain"><span style="font-size: 18px; font-weight: 700; color: #103E65">Bye<span style="color: #1F6FD1">Bye</span></span></span>
+<span style="font-size: 26px; font-weight: 700; letter-spacing: -0.02em; color: #1B2733">Hot tours near you</span>
+</div>
+</div>
+
+<sc-if value="{{stepPhone}}" hint-placeholder-val="{{ true }}">
+<div style="flex: 1; min-height: 0; padding: 28px 24px 24px; display: flex; flex-direction: column; gap: 16px">
+<h1 style="margin: 0; font-size: 22px; font-weight: 700">Log in or sign up</h1>
+<span style="font-size: 14px; line-height: 1.45; color: #5B6B7B">Enter your phone number and we will text you a code. No password needed.</span>
+<label for="phone" style="font-size: 13px; color: #5B6B7B">Phone number</label>
+<div style="display: flex; gap: 10px">
+<span style="height: 52px; padding: 0 16px; border-radius: 14px; border: 1px solid #C5D7EA; background: #F3F8FD; font-size: 16px; font-weight: 600; display: flex; align-items: center">+7</span>
+<input id="phone" type="tel" inputmode="tel" placeholder="700 123 45 67" value="{{phone}}" onInput="{{ setPhone }}" style="flex: 1; min-width: 0; height: 52px; box-sizing: border-box; border-radius: 14px; border: 1px solid #C5D7EA; background: #FFFFFF; padding: 0 16px; font-size: 16px; color: #1B2733">
+</div>
+<div style="flex: 1"></div>
+<button onClick="{{ toCode }}" style="height: 52px; border-radius: 26px; border: none; background: #1F6FD1; color: #FFFFFF; font-size: 16px; font-weight: 600; cursor: pointer">Get code</button>
+<span style="font-size: 12px; line-height: 1.45; color: #5B6B7B; text-align: center">By continuing you accept the [terms of use] and [privacy policy]</span>
+</div>
+</sc-if>
+
+<sc-if value="{{stepCode}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; padding: 28px 24px 24px; display: flex; flex-direction: column; gap: 16px">
+<h1 style="margin: 0; font-size: 22px; font-weight: 700">Enter the code</h1>
+<span style="font-size: 14px; line-height: 1.45; color: #5B6B7B">We texted +7 {{phoneShown}}</span>
+<label for="code" style="font-size: 13px; color: #5B6B7B">SMS code</label>
+<input id="code" type="text" inputmode="numeric" maxlength="4" placeholder="• • • •" value="{{code}}" onInput="{{ setCode }}" style="height: 60px; box-sizing: border-box; border-radius: 14px; border: 1px solid #C5D7EA; background: #FFFFFF; padding: 0 16px; font-size: 28px; font-weight: 600; letter-spacing: 0.4em; text-align: center; color: #1B2733">
+<button style="align-self: flex-start; height: 44px; padding: 0; border: none; background: transparent; color: #1F6FD1; font-size: 14px; font-weight: 600; cursor: pointer">Resend code in 0:45</button>
+<div style="flex: 1"></div>
+<button onClick="{{ toName }}" style="height: 52px; border-radius: 26px; border: none; background: #1F6FD1; color: #FFFFFF; font-size: 16px; font-weight: 600; cursor: pointer">Confirm</button>
+<button onClick="{{ back }}" style="height: 44px; border: none; background: transparent; color: #5B6B7B; font-size: 14px; font-weight: 600; cursor: pointer">Change number</button>
+</div>
+</sc-if>
+
+<sc-if value="{{stepName}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; padding: 28px 24px 24px; display: flex; flex-direction: column; gap: 16px">
+<h1 style="margin: 0; font-size: 22px; font-weight: 700">What should we call you?</h1>
+<span style="font-size: 14px; line-height: 1.45; color: #5B6B7B">The operator sees your name in chat. We ask for passport details only when you book.</span>
+<label for="name" style="font-size: 13px; color: #5B6B7B">Name</label>
+<input id="name" type="text" placeholder="For example, Aidar" style="height: 52px; box-sizing: border-box; border-radius: 14px; border: 1px solid #C5D7EA; background: #FFFFFF; padding: 0 16px; font-size: 16px; color: #1B2733">
+<label for="city" style="font-size: 13px; color: #5B6B7B">Default departure city</label>
+<input id="city" type="text" value="Almaty" style="height: 52px; box-sizing: border-box; border-radius: 14px; border: 1px solid #C5D7EA; background: #FFFFFF; padding: 0 16px; font-size: 16px; color: #1B2733">
+<div style="flex: 1"></div>
+<a href="MainEn.dc.html" style="height: 52px; border-radius: 26px; background: #1F6FD1; color: #FFFFFF; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center">Browse hot tours</a>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { step: 'phone', phone: '', code: '' };
+}
+renderVals() {
+const s = this.state;
+return {
+stepPhone: s.step === 'phone',
+stepCode: s.step === 'code',
+stepName: s.step === 'name',
+phone: s.phone,
+phoneShown: s.phone === '' ? '700 123 45 67' : s.phone,
+code: s.code,
+setPhone: (e) => this.setState({ phone: e.target.value }),
+setCode: (e) => this.setState({ code: e.target.value }),
+toCode: () => this.setState({ step: 'code' }),
+toName: () => this.setState({ step: 'name' }),
+back: () => this.setState({ step: 'phone', code: '' })
+};
+}
+}
+</script>
+</body>
+</html>
