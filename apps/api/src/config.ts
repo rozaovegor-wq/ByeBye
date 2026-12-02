@@ -1,0 +1,33 @@
+import 'dotenv/config';
+import { z } from 'zod';
+
+const schema = z.object({
+  NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
+  DATABASE_URL: z.string().min(1),
+  PORT: z.coerce.number().default(3000),
+  JWT_SECRET: z.string().min(32, 'JWT_SECRET должен быть не короче 32 символов'),
+  FILE_ENCRYPTION_KEY: z
+    .string()
+    .refine((v) => Buffer.from(v, 'base64').length === 32, 'FILE_ENCRYPTION_KEY: нужно 32 байта в base64'),
+  STORAGE_DIR: z.string().default('./storage'),
+  PAYMENT_PROVIDER: z.enum(['mock']).default('mock'),
+  SMS_PROVIDER: z.enum(['console']).default('console'),
+  PUSH_PROVIDER: z.enum(['console']).default('console'),
+  PAYMENT_WEBHOOK_SECRET: z.string().min(8),
+  PUBLIC_URL: z.string().url().default('http://localhost:3000'),
+  ENABLE_JOBS: z
+    .string()
+    .optional()
+    .transform((v) => v !== 'false'),
+});
+
+const parsed = schema.safeParse(process.env);
+if (!parsed.success) {
+  // eslint-disable-next-line no-console
+  console.error('Ошибка в настройках окружения (.env):', parsed.error.flatten().fieldErrors);
+  process.exit(1);
+}
+
+export const config = parsed.data;
+export const isProd = config.NODE_ENV === 'production';
+export const isTest = config.NODE_ENV === 'test';

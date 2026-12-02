@@ -1,0 +1,632 @@
+// ByeBye: схема базы данных. Описание полей — docs/database.md.
+// Деньги хранятся целыми числами в тенге (BigInt не нужен: Int вмещает до 2,1 млрд ₸).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Пользователи и вход ───────────────────────────────────────────
+
+enum Language {
+  kz
+  ru
+  en
+}
+
+enum UserStatus {
+  active
+  blocked
+  deleted
+}
+
+model User {
+  id              String     @id @default(uuid()) @db.Uuid
+  phone           String?    @unique
+  name            String?
+  language        Language   @default(ru)
+  homeCityId      String?    @db.Uuid
+  homeCity        City?      @relation(fields: [homeCityId], references: [id])
+  status          UserStatus @default(active)
+  termsAcceptedAt DateTime?
+  deletedAt       DateTime?
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+
+  sessions    Session[]
+  pushTokens  PushToken[]
+  settings    BuyerSettings?
+  favorites   Favorite[]
+  orders      Order[]          @relation("BuyerOrders")
+  memberships OperatorMember[]
+  reviews     Review[]
+  chats       Chat[]           @relation("BuyerChats")
+}
+
+model OtpCode {
+  id         String    @id @default(uuid()) @db.Uuid
+  phone      String
+  codeHash   String
+  expiresAt  DateTime
+  attempts   Int       @default(0)
+  consumedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([phone, createdAt])
+}
+
+model Session {
+  id               String    @id @default(uuid()) @db.Uuid
+  userId           String    @db.Uuid
+  user             User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  refreshTokenHash String    @unique
+  device           String?
+  expiresAt        DateTime
+  revokedAt        DateTime?
+  createdAt        DateTime  @default(now())
+}
+
+enum Platform {
+  ios
+  android
+}
+
+model PushToken {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  token     String   @unique
+  platform  Platform
+  createdAt DateTime @default(now())
+}
+
+model BuyerSettings {
+  userId               String    @id @db.Uuid
+  user                 User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  notifyNewTours       Boolean   @default(true)
+  notifyFavorites      Boolean   @default(true)
+  notifyOrders         Boolean   @default(true)
+  savedFilters         Json?
+  lastNewToursPushAt   DateTime?
+  updatedAt            DateTime  @updatedAt
+}
+
+// ─── Операторы ─────────────────────────────────────────────────────
+
+enum OperatorStatus {
+  draft
+  pending_review
+  approved
+  rejected
+  suspended
+}
+
+model Operator {
+  id                    String         @id @default(uuid()) @db.Uuid
+  companyName           String
+  bin                   String         @unique @db.Char(12)
+  status                OperatorStatus @default(draft)
+  rejectionReason       String?
+  offerAcceptedAt       DateTime?
+  submittedAt           DateTime?
+  approvedAt            DateTime?
+  insuranceValidUntil   DateTime?      @db.Date
+  ratingAvg             Decimal?       @db.Decimal(2, 1)
+  reviewsCount          Int            @default(0)
+  toursSold             Int            @default(0)
+  completedOrders       Int            @default(0)
+  cancelRate            Decimal        @default(0) @db.Decimal(4, 3)
+  responseTimeMedianSec Int?
+  createdAt             DateTime       @default(now())
+  updatedAt             DateTime       @updatedAt
+
+  members   OperatorMember[]
+  documents OperatorDocument[]
+  tours     Tour[]
+  orders    Order[]
+  payouts   Payout[]
+  reviews   Review[]
+  chats     Chat[]
+}
+
+enum MemberRole {
+  owner
+  staff
+}
+
+model OperatorMember {
+  operatorId String     @db.Uuid
+  operator   Operator   @relation(fields: [operatorId], references: [id], onDelete: Cascade)
+  userId     String     @db.Uuid
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role       MemberRole @default(owner)
+  createdAt  DateTime   @default(now())
+
+  @@id([operatorId, userId])
+  @@index([userId])
+}
+
+enum DocumentKind {
+  registration
+  license
+  insurance
+  bank_details
+}
+
+enum DocumentStatus {
+  uploaded
+  approved
+  rejected
+}
+
+model OperatorDocument {
+  id              String         @id @default(uuid()) @db.Uuid
+  operatorId      String         @db.Uuid
+  operator        Operator       @relation(fields: [operatorId], references: [id], onDelete: Cascade)
+  kind            DocumentKind
+  fileId          String         @db.Uuid
+  file            StoredFile     @relation(fields: [fileId], references: [id])
+  validUntil      DateTime?      @db.Date
+  status          DocumentStatus @default(uploaded)
+  reviewedById    String?        @db.Uuid
+  reviewedAt      DateTime?
+  rejectionReason String?
+  createdAt       DateTime       @default(now())
+
+  @@index([operatorId, kind, createdAt])
+}
+
+// ─── Файлы ─────────────────────────────────────────────────────────
+
+enum FilePurpose {
+  tour_photo
+  operator_document
+  chat_attachment
+}
+
+model StoredFile {
+  id          String      @id @default(uuid()) @db.Uuid
+  ownerUserId String      @db.Uuid
+  purpose     FilePurpose
+  storageKey  String      @unique
+  mime        String
+  sizeBytes   Int
+  encrypted   Boolean     @default(false)
+  deleteAfter DateTime?
+  deletedAt   DateTime?
+  createdAt   DateTime    @default(now())
+
+  operatorDocuments OperatorDocument[]
+  tourPhotos        TourPhoto[]
+  chatAttachments   ChatAttachment[]
+}
+
+// ─── Справочники ───────────────────────────────────────────────────
+
+model City {
+  id         String  @id @default(uuid()) @db.Uuid
+  code       String  @unique
+  nameKz     String
+  nameRu     String
+  nameEn     String
+  isFeatured Boolean @default(false)
+  sortOrder  Int     @default(0)
+
+  users User[]
+  tours Tour[]
+}
+
+model Destination {
+  id            String  @id @default(uuid()) @db.Uuid
+  code          String  @unique
+  countryNameKz String
+  countryNameRu String
+  countryNameEn String
+  resortNameKz  String?
+  resortNameRu  String?
+  resortNameEn  String?
+  searchText    String
+
+  tours Tour[]
+}
+
+// ─── Туры ──────────────────────────────────────────────────────────
+
+enum TourStatus {
+  draft
+  moderation
+  changes_requested
+  on_sale
+  sold_out
+  expired
+  withdrawn
+}
+
+enum MealPlan {
+  none
+  breakfast
+  half_board
+  all_inclusive
+}
+
+model Tour {
+  id                String     @id @default(uuid()) @db.Uuid
+  operatorId        String     @db.Uuid
+  operator          Operator   @relation(fields: [operatorId], references: [id])
+  status            TourStatus @default(draft)
+  moderationComment String?
+  destinationId     String?    @db.Uuid
+  destination       Destination? @relation(fields: [destinationId], references: [id])
+  departureCityId   String?    @db.Uuid
+  departureCity     City?      @relation(fields: [departureCityId], references: [id])
+  hotelName         String?
+  hotelStars        Int?       @db.SmallInt
+  departureDate     DateTime?  @db.Date
+  returnDate        DateTime?  @db.Date
+  nights            Int?       @db.SmallInt
+  mealPlan          MealPlan?
+  included          String[]   @default([])
+  includedCustom    String?
+  description       String?
+  operatorPriceKzt  Int?
+  feeRate           Decimal    @default(0.04) @db.Decimal(5, 4)
+  buyerPriceKzt     Int?
+  seatsTotal        Int?       @db.SmallInt
+  seatsReserved     Int        @default(0) @db.SmallInt
+  offerValidUntil   DateTime?
+  viewsCount        Int        @default(0)
+  copiedFromTourId  String?    @db.Uuid
+  publishedAt       DateTime?
+  createdAt         DateTime   @default(now())
+  updatedAt         DateTime   @updatedAt
+
+  photos       TourPhoto[]
+  priceHistory TourPriceHistory[]
+  favorites    Favorite[]
+  orders       Order[]
+  chats        Chat[]
+
+  @@index([status, departureCityId, departureDate])
+  @@index([operatorId, status])
+}
+
+model TourPhoto {
+  id       String     @id @default(uuid()) @db.Uuid
+  tourId   String     @db.Uuid
+  tour     Tour       @relation(fields: [tourId], references: [id], onDelete: Cascade)
+  fileId   String     @db.Uuid
+  file     StoredFile @relation(fields: [fileId], references: [id])
+  position Int        @db.SmallInt
+
+  @@unique([tourId, position])
+}
+
+model TourPriceHistory {
+  id            String   @id @default(uuid()) @db.Uuid
+  tourId        String   @db.Uuid
+  tour          Tour     @relation(fields: [tourId], references: [id], onDelete: Cascade)
+  buyerPriceKzt Int
+  changedAt     DateTime @default(now())
+
+  @@index([tourId, changedAt])
+}
+
+model Favorite {
+  userId            String   @db.Uuid
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tourId            String   @db.Uuid
+  tour              Tour     @relation(fields: [tourId], references: [id], onDelete: Cascade)
+  priceWhenAddedKzt Int
+  createdAt         DateTime @default(now())
+
+  @@id([userId, tourId])
+}
+
+// ─── Заказы и деньги ───────────────────────────────────────────────
+
+enum OrderStatus {
+  created
+  payment_failed
+  awaiting_operator
+  confirmed
+  rejected
+  expired
+  cancelled_by_operator
+  completed
+}
+
+enum PaymentMethod {
+  card
+  kaspi
+  apple_pay
+  google_pay
+}
+
+model Order {
+  id                 String        @id @default(uuid()) @db.Uuid
+  number             Int           @unique @default(autoincrement())
+  buyerId            String        @db.Uuid
+  buyer              User          @relation("BuyerOrders", fields: [buyerId], references: [id])
+  tourId             String        @db.Uuid
+  tour               Tour          @relation(fields: [tourId], references: [id])
+  operatorId         String        @db.Uuid
+  operator           Operator      @relation(fields: [operatorId], references: [id])
+  status             OrderStatus   @default(created)
+  travelersCount     Int           @db.SmallInt
+  firstTravelerName  String
+  paymentMethod      PaymentMethod
+  operatorPriceKzt   Int
+  buyerPriceKzt      Int
+  feeRate            Decimal       @db.Decimal(5, 4)
+  totalKzt           Int
+  operatorAmountKzt  Int
+  feeAmountKzt       Int
+  paymentDeadlineAt  DateTime
+  operatorDeadlineAt DateTime?
+  operatorRemindedAt DateTime?
+  confirmedAt        DateTime?
+  rejectionReason    String?
+  completedAt        DateTime?
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+
+  payments      Payment[]
+  payouts       Payout[]
+  review        Review?
+  statusHistory OrderStatusHistory[]
+  disputes      Dispute[]
+  chats         Chat[]
+
+  @@index([status, operatorDeadlineAt])
+  @@index([buyerId, createdAt])
+  @@index([operatorId, status])
+}
+
+enum Actor {
+  buyer
+  operator
+  admin
+  system
+}
+
+model OrderStatusHistory {
+  id         String   @id @default(uuid()) @db.Uuid
+  orderId    String   @db.Uuid
+  order      Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  fromStatus String?
+  toStatus   String
+  actor      Actor
+  actorId    String?  @db.Uuid
+  comment    String?
+  at         DateTime @default(now())
+
+  @@index([orderId, at])
+}
+
+enum PaymentStatus {
+  pending
+  held
+  captured
+  released
+  refunded
+  partially_refunded
+  failed
+}
+
+model Payment {
+  id                String        @id @default(uuid()) @db.Uuid
+  orderId           String        @db.Uuid
+  order             Order         @relation(fields: [orderId], references: [id])
+  provider          String
+  providerPaymentId String?       @unique
+  redirectUrl       String?
+  idempotencyKey    String        @unique
+  method            PaymentMethod
+  status            PaymentStatus @default(pending)
+  amountKzt         Int
+  refundedKzt       Int           @default(0)
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  events PaymentEvent[]
+}
+
+model PaymentEvent {
+  id         String   @id @default(uuid()) @db.Uuid
+  paymentId  String?  @db.Uuid
+  payment    Payment? @relation(fields: [paymentId], references: [id])
+  provider   String
+  eventId    String
+  type       String
+  raw        Json
+  receivedAt DateTime @default(now())
+
+  @@unique([provider, eventId])
+}
+
+enum PayoutStatus {
+  pending
+  sent
+  paid
+  on_hold
+  failed
+  clawed_back
+}
+
+model Payout {
+  id               String       @id @default(uuid()) @db.Uuid
+  operatorId       String       @db.Uuid
+  operator         Operator     @relation(fields: [operatorId], references: [id])
+  orderId          String       @db.Uuid
+  order            Order        @relation(fields: [orderId], references: [id])
+  amountKzt        Int
+  status           PayoutStatus @default(pending)
+  providerPayoutId String?
+  attempts         Int          @default(0)
+  lastError        String?
+  scheduledAt      DateTime     @default(now())
+  paidAt           DateTime?
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+
+  @@unique([orderId])
+  @@index([status, scheduledAt])
+  @@index([operatorId, createdAt])
+}
+
+enum DisputeStatus {
+  open
+  resolved_refund
+  resolved_no_refund
+  closed
+}
+
+model Dispute {
+  id                String        @id @default(uuid()) @db.Uuid
+  orderId           String?       @db.Uuid
+  order             Order?        @relation(fields: [orderId], references: [id])
+  openedBy          Actor
+  reason            String
+  status            DisputeStatus @default(open)
+  assignedAdminId   String?       @db.Uuid
+  resolutionComment String?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  @@index([status, createdAt])
+}
+
+enum ReviewStatus {
+  published
+  hidden
+}
+
+model Review {
+  id         String       @id @default(uuid()) @db.Uuid
+  orderId    String       @unique @db.Uuid
+  order      Order        @relation(fields: [orderId], references: [id])
+  operatorId String       @db.Uuid
+  operator   Operator     @relation(fields: [operatorId], references: [id])
+  authorId   String       @db.Uuid
+  author     User         @relation(fields: [authorId], references: [id])
+  rating     Int          @db.SmallInt
+  tags       String[]     @default([])
+  text       String?
+  status     ReviewStatus @default(published)
+  createdAt  DateTime     @default(now())
+
+  @@index([operatorId, createdAt])
+}
+
+// ─── Чат ───────────────────────────────────────────────────────────
+
+enum ChatKind {
+  buyer_operator
+  support
+}
+
+enum SenderKind {
+  buyer
+  operator
+  support
+  system
+}
+
+model Chat {
+  id                  String    @id @default(uuid()) @db.Uuid
+  kind                ChatKind
+  buyerId             String    @db.Uuid
+  buyer               User      @relation("BuyerChats", fields: [buyerId], references: [id])
+  operatorId          String?   @db.Uuid
+  operator            Operator? @relation(fields: [operatorId], references: [id])
+  contextTourId       String?   @db.Uuid
+  contextTour         Tour?     @relation(fields: [contextTourId], references: [id])
+  contextOrderId      String?   @db.Uuid
+  contextOrder        Order?    @relation(fields: [contextOrderId], references: [id])
+  lastMessageAt       DateTime  @default(now())
+  buyerLastReadAt     DateTime?
+  operatorLastReadAt  DateTime?
+  createdAt           DateTime  @default(now())
+
+  messages ChatMessage[]
+
+  @@unique([kind, buyerId, operatorId])
+  @@index([buyerId, lastMessageAt])
+  @@index([operatorId, lastMessageAt])
+}
+
+model ChatMessage {
+  id           String     @id @default(uuid()) @db.Uuid
+  chatId       String     @db.Uuid
+  chat         Chat       @relation(fields: [chatId], references: [id], onDelete: Cascade)
+  senderKind   SenderKind
+  senderUserId String?    @db.Uuid
+  text         String?
+  systemEvent  String?
+  systemParams Json?
+  flagged      Boolean    @default(false)
+  sentAt       DateTime   @default(now())
+
+  attachments ChatAttachment[]
+
+  @@index([chatId, sentAt])
+}
+
+model ChatAttachment {
+  id        String      @id @default(uuid()) @db.Uuid
+  messageId String      @db.Uuid
+  message   ChatMessage @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  fileId    String      @db.Uuid
+  file      StoredFile  @relation(fields: [fileId], references: [id])
+}
+
+// ─── Админка и служебное ───────────────────────────────────────────
+
+enum AdminRole {
+  admin
+  moderator
+  support
+  finance
+}
+
+model AdminUser {
+  id           String    @id @default(uuid()) @db.Uuid
+  email        String    @unique
+  name         String
+  passwordHash String
+  totpSecret   String?
+  role         AdminRole @default(admin)
+  disabled     Boolean   @default(false)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+enum AuditActorKind {
+  admin
+  user
+  system
+}
+
+model AuditLog {
+  id         String         @id @default(uuid()) @db.Uuid
+  actorKind  AuditActorKind
+  actorId    String?        @db.Uuid
+  action     String
+  targetType String?
+  targetId   String?
+  details    Json?
+  at         DateTime       @default(now())
+
+  @@index([targetType, targetId])
+  @@index([at])
+}
+
+model Setting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+}
