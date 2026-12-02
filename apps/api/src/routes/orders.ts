@@ -58,7 +58,9 @@ export async function orderRoutes(app: FastifyInstance) {
     const { id } = parse(z.object({ id: z.string().uuid() }), req.params);
     const o = await prisma.order.findUnique({ where: { id }, include: orderInclude });
     if (!o || o.buyerId !== user.id) throw notFound();
-    return serializeOrder(o, req.lang, 'buyer');
+    // Пока заказ не оплачен — ссылка на страницу оплаты, чтобы вернуться к ней из приложения.
+    const payment = o.status === 'created' ? await prisma.payment.findFirst({ where: { orderId: id, status: 'pending' } }) : null;
+    return { ...serializeOrder(o, req.lang, 'buyer'), paymentUrl: payment?.redirectUrl ?? null };
   });
 
   /** Отзыв — только после поездки, оплаченной через приложение, один на заказ (ТЗ, раздел 3.7). */

@@ -11,6 +11,7 @@
 
 ## Код
 - `apps/api/` — сервер (этап 2). Как запустить — `apps/api/README.md`.
+- `apps/mobile/` — приложение покупателя для iPhone и Android (этап 3). Как запустить — `apps/mobile/README.md`.
 
 ## Технологии
 Приложение — React Native (Expo), сервер — Node.js + TypeScript + PostgreSQL, админка — React. Всё на TypeScript.

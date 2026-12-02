@@ -1,0 +1,51 @@
+{
+  "expo": {
+    "name": "ByeBye",
+    "slug": "byebye",
+    "scheme": "byebye",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#FFFFFF"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "kz.byebye.app",
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "Чтобы отправить фото документов оператору в чате",
+        "NSCameraUsageDescription": "Чтобы сфотографировать документы для оператора"
+      }
+    },
+    "android": {
+      "package": "kz.byebye.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#FFFFFF",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-image",
+      "expo-localization",
+      "expo-web-browser",
+      ["expo-notifications", { "color": "#1F6FD1" }],
+      ["expo-image-picker", { "photosPermission": "Чтобы отправить фото документов оператору в чате" }]
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}
