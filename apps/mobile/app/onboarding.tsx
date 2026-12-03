@@ -6,6 +6,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import * as DocumentPicker from 'expo-document-picker';
 import { api, ApiError, uploadFile } from '@/api/client';
 import type { DocumentKind, OperatorAccount } from '@/api/types';
+import { DateField } from '@/components/DateField';
 import { Icon } from '@/components/Icon';
 import { Button, Card, Field, Header, Loading, Note, SectionTitle, T, styles } from '@/components/ui';
 import { fill, useI18n } from '@/i18n';
@@ -19,11 +20,12 @@ const KINDS: DocumentKind[] = ['registration', 'license', 'insurance', 'bank_det
 export default function Onboarding() {
   const { t } = useI18n();
   const qc = useQueryClient();
-  const { signedIn, requireAuth } = useSession();
+  const { signedIn, requireAuth, me } = useSession();
   const { setMode } = useMode();
   const acc = useQuery({
     queryKey: ['op-account'],
-    enabled: signedIn,
+    // Пока у пользователя нет компании, запрашивать кабинет незачем.
+    enabled: signedIn && !!me?.operator,
     retry: false,
     staleTime: 0,
     queryFn: async () => {
@@ -53,7 +55,7 @@ export default function Onboarding() {
     }
   }, [acc.data]);
 
-  if (!signedIn || acc.isLoading) return <Loading />;
+  if (!signedIn || !me || (me.operator && acc.isLoading)) return <Loading />;
   const a = acc.data ?? null;
   const editable = !a || a.status === 'draft' || a.status === 'rejected';
   const docState = (k: DocumentKind) => a?.documents.find((d) => d.kind === k)?.status ?? 'missing';
@@ -159,7 +161,7 @@ export default function Onboarding() {
                     <Button small title={done ? t.op.onboarding.uploaded : t.op.onboarding.upload} kind={done ? 'secondary' : 'primary'} loading={busy === k} onPress={() => upload(k)} />
                   </View>
                   {k === 'insurance' && !done && (
-                    <Field label={t.op.onboarding.validUntil} value={insuranceDate} onChangeText={setInsuranceDate} placeholder={t.op.form.datePlaceholder} keyboardType="numbers-and-punctuation" />
+                    <DateField label={t.op.onboarding.validUntil} value={insuranceDate} onChange={setInsuranceDate} minimumDate={new Date()} />
                   )}
                 </Card>
               );

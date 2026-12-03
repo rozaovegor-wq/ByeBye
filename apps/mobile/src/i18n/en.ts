@@ -292,7 +292,7 @@ export const en: Dict = {
       uploaded: 'Uploaded',
       upload: 'Upload',
       rejected: 'Not accepted',
-      validUntil: 'Valid until (YYYY-MM-DD)',
+      validUntil: 'Policy valid until',
       offer: 'I accept the offer agreement: listing is free, and if I cancel a confirmed tour I refund the traveller in full.',
       submit: 'Submit for review',
       needAll: 'Upload all documents',

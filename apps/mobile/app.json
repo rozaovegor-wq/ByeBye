@@ -64,7 +64,8 @@
         {
           "photosPermission": "Чтобы отправить фото документов оператору в чате"
         }
-      ]
+      ],
+      "@react-native-community/datetimepicker"
     ],
     "experiments": {
       "typedRoutes": false

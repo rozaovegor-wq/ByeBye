@@ -7,6 +7,7 @@ import * as DocumentPicker from 'expo-document-picker';
 import { api, ApiError, uploadFile } from '@/api/client';
 import type { Review } from '@/api/types';
 import { Avatar } from '@/components/Avatar';
+import { DateField } from '@/components/DateField';
 import { Icon } from '@/components/Icon';
 import { useOperatorAccount } from '@/components/OperatorGate';
 import { destLabel } from '@/components/TourCard';
@@ -113,7 +114,7 @@ export default function OpProfile() {
           {a.warnings.includes('insurance_expired') && <Note tone="warn">{t.op.profile.insuranceExpired}</Note>}
           {showPolicyUpload && (
             <View style={{ gap: 8 }}>
-              <Field label={t.op.onboarding.validUntil} value={policyDate} onChangeText={setPolicyDate} placeholder={t.op.form.datePlaceholder} keyboardType="numbers-and-punctuation" />
+              <DateField label={t.op.onboarding.validUntil} value={policyDate} onChange={setPolicyDate} minimumDate={new Date()} />
               <Button title={t.op.profile.uploadPolicy} kind="secondary" loading={uploading} onPress={uploadPolicy} />
             </View>
           )}

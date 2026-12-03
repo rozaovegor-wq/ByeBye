@@ -7,6 +7,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import * as ImagePicker from 'expo-image-picker';
 import { api, ApiError, fileUri, uploadFile } from '@/api/client';
 import type { City, DestinationOption, MealPlan, OperatorTour } from '@/api/types';
+import { DateField } from '@/components/DateField';
 import { Icon } from '@/components/Icon';
 import { destLabel } from '@/components/TourCard';
 import { Button, Card, Chip, ErrorView, Field, Header, Loading, Note, SectionTitle, T, styles } from '@/components/ui';
@@ -306,10 +307,10 @@ export default function TourEdit() {
 
         <View style={{ flexDirection: 'row', gap: 12 }}>
           <View style={{ flex: 1 }}>
-            <Field label={t.op.form.departureDate} value={f.departureDate} onChangeText={(departureDate) => set({ departureDate })} placeholder={t.op.form.datePlaceholder} keyboardType="numbers-and-punctuation" maxLength={10} />
+            <DateField label={t.op.form.departureDate} value={f.departureDate} onChange={(departureDate) => set({ departureDate })} minimumDate={new Date()} />
           </View>
           <View style={{ flex: 1 }}>
-            <Field label={t.op.form.returnDate} value={f.returnDate} onChangeText={(returnDate) => set({ returnDate })} placeholder={t.op.form.datePlaceholder} keyboardType="numbers-and-punctuation" maxLength={10} />
+            <DateField label={t.op.form.returnDate} value={f.returnDate} onChange={(returnDate) => set({ returnDate })} minimumDate={new Date()} />
           </View>
         </View>
 
@@ -363,10 +364,10 @@ export default function TourEdit() {
         <View style={{ gap: 6 }}>
           <View style={{ flexDirection: 'row', gap: 12 }}>
             <View style={{ flex: 3 }}>
-              <Field label={t.op.form.validUntilDate} value={f.validDate} onChangeText={(validDate) => set({ validDate })} placeholder={t.op.form.datePlaceholder} keyboardType="numbers-and-punctuation" maxLength={10} />
+              <DateField label={t.op.form.validUntilDate} value={f.validDate} onChange={(validDate) => set({ validDate })} minimumDate={new Date()} />
             </View>
             <View style={{ flex: 2 }}>
-              <Field label={t.op.form.validUntilTime} value={f.validTime} onChangeText={(validTime) => set({ validTime })} placeholder="18:00" keyboardType="numbers-and-punctuation" maxLength={5} />
+              <DateField label={t.op.form.validUntilTime} value={f.validTime} onChange={(validTime) => set({ validTime })} mode="time" placeholder="18:00" />
             </View>
           </View>
           <T muted size={12}>{t.op.form.validHint}</T>
