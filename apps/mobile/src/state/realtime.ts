@@ -28,9 +28,11 @@ export function useRealtime(enabled: boolean) {
       ws.onmessage = (e) => {
         try {
           const { event, data } = JSON.parse(String(e.data));
-          if (event === 'order.updated') {
+          if (event === 'order.updated' || event === 'operator.order_new') {
             qc.invalidateQueries({ queryKey: ['orders'] });
             qc.invalidateQueries({ queryKey: ['order', data.id] });
+            qc.invalidateQueries({ queryKey: ['op-orders'] });
+            qc.invalidateQueries({ queryKey: ['op-payouts'] });
           }
           if (event === 'chat.message') {
             const m = data as ChatMessage;
@@ -38,6 +40,7 @@ export function useRealtime(enabled: boolean) {
               old && !old.some((x) => x.id === m.id) ? [...old, m] : old,
             );
             qc.invalidateQueries({ queryKey: ['chats'] });
+            qc.invalidateQueries({ queryKey: ['op-chats'] });
           }
         } catch {
           /* пропускаем непонятное сообщение */
@@ -56,6 +59,8 @@ export function useRealtime(enabled: boolean) {
       if (s === 'active') {
         qc.invalidateQueries({ queryKey: ['orders'] });
         qc.invalidateQueries({ queryKey: ['chats'] });
+        qc.invalidateQueries({ queryKey: ['op-account'] });
+        qc.invalidateQueries({ queryKey: ['op-orders'] });
         if (!ws || ws.readyState === WebSocket.CLOSED) connect();
       }
     });

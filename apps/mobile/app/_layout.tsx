@@ -5,6 +5,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { I18nProvider } from '@/i18n';
 import { SessionProvider, useSession } from '@/state/session';
 import { SearchProvider } from '@/state/search';
+import { ModeProvider } from '@/state/mode';
 import { useRealtime } from '@/state/realtime';
 import { ApiError } from '@/api/client';
 import { colors } from '@/theme';
@@ -30,6 +31,7 @@ export default function RootLayout() {
       <QueryClientProvider client={queryClient}>
         <I18nProvider>
           <SessionProvider>
+            <ModeProvider>
             <SearchProvider>
               <Realtime />
               <StatusBar style="dark" />
@@ -37,8 +39,10 @@ export default function RootLayout() {
                 <Stack.Screen name="filters" options={{ presentation: 'modal' }} />
                 <Stack.Screen name="city" options={{ presentation: 'modal' }} />
                 <Stack.Screen name="login" options={{ presentation: 'modal' }} />
+                <Stack.Screen name="op" options={{ animation: 'fade' }} />
               </Stack>
             </SearchProvider>
+            </ModeProvider>
           </SessionProvider>
         </I18nProvider>
       </QueryClientProvider>

@@ -157,3 +157,75 @@ export interface Page<T> {
 export interface ApiErrorBody {
   error: { code: string; message: string; details?: any };
 }
+
+// ─── Кабинет оператора ─────────────────────────────────────────────
+
+export type TourStatus = 'draft' | 'moderation' | 'changes_requested' | 'on_sale' | 'sold_out' | 'expired' | 'withdrawn';
+export type DocumentKind = 'registration' | 'license' | 'insurance' | 'bank_details';
+export type OperatorStatus = 'draft' | 'pending_review' | 'approved' | 'rejected' | 'suspended';
+
+export interface OperatorAccount {
+  id: string;
+  companyName: string;
+  bin: string;
+  status: OperatorStatus;
+  rejectionReason: string | null;
+  approvedAt: string | null;
+  insuranceValidUntil: string | null;
+  documents: { kind: DocumentKind; status: 'approved' | 'uploaded' | 'rejected' | 'missing'; fileUrl: string | null; validUntil: string | null; rejectionReason: string | null }[];
+  documentsUploaded: number;
+  stats: { ratingAvg: number | null; reviewsCount: number; toursSold: number; cancelRate: number; responseTimeMedianSec: number | null };
+  warnings: ('insurance_expired' | 'insurance_expiring')[];
+}
+
+export interface OperatorTour extends TourCard {
+  status: TourStatus;
+  moderationComment: string | null;
+  photos: { fileId: string; url: string }[];
+  destinationId: string | null;
+  departureCityId: string | null;
+  hotelName: string | null;
+  included: string[];
+  includedCustom: string | null;
+  description: string | null;
+  operatorPriceKzt: number | null;
+  seatsTotal: number | null;
+  seatsSold: number;
+  viewsCount: number;
+  publishedAt: string | null;
+}
+
+export interface OperatorOrder {
+  id: string;
+  number: number;
+  status: OrderStatus;
+  travelersCount: number;
+  tour: Order['tour'];
+  operatorDeadlineAt: string | null;
+  confirmedAt: string | null;
+  completedAt: string | null;
+  rejectionReason: string | null;
+  createdAt: string;
+  operatorAmountKzt: number;
+  operatorPriceKzt: number;
+  buyer: { id: string; name: string };
+  firstTravelerName: string | null;
+}
+
+export interface PayoutItem {
+  id: string;
+  orderId: string;
+  orderNumber: number;
+  destination: Destination | null;
+  travelersCount: number;
+  amountKzt: number;
+  status: 'pending' | 'sent' | 'paid' | 'on_hold' | 'failed' | 'clawed_back';
+  paidAt: string | null;
+  createdAt: string;
+}
+
+export interface DestinationOption {
+  id: string;
+  country: string | null;
+  resort: string | null;
+}

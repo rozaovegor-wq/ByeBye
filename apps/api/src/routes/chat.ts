@@ -37,7 +37,8 @@ async function serializeChat(chat: Chat & Record<string, unknown>, role: 'buyer'
   const unreadCount = await prisma.chatMessage.count({
     where: {
       chatId: c.id,
-      senderKind: { not: role },
+      // Оператору системные сообщения о его же действиях («бронь подтверждена») непрочитанными не считаем.
+      senderKind: role === 'operator' ? { notIn: ['operator', 'system'] } : { not: role },
       ...(lastRead ? { sentAt: { gt: lastRead } } : {}),
     },
   });

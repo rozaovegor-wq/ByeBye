@@ -20,6 +20,11 @@ describe('доступ к данным', () => {
     await mockPay(o.body.order.id);
     expect((await api('GET', `/api/v1/operator/orders/${o.body.order.id}`, { token: otherOp.token })).status).toBe(404);
     expect((await api('POST', `/api/v1/operator/orders/${o.body.order.id}/confirm`, { token: otherOp.token })).status).toBe(404);
+    expect((await api('POST', `/api/v1/operator/orders/${o.body.order.id}/chat`, { token: otherOp.token })).status).toBe(404);
+    const own = await api('POST', `/api/v1/operator/orders/${o.body.order.id}/chat`, { token: op.token });
+    expect(own.status).toBe(200);
+    const msgs = await api('GET', `/api/v1/chats/${own.body.id}/messages`, { token: op.token });
+    expect(msgs.body.items.some((m: any) => m.systemEvent === 'order_paid')).toBe(true);
     // Покупатель не может действовать как оператор.
     expect((await api('POST', `/api/v1/operator/orders/${o.body.order.id}/confirm`, { token: buyer.token })).status).toBe(403);
   });

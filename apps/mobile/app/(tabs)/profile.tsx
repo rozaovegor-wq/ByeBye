@@ -7,6 +7,7 @@ import { GuestPrompt } from '@/components/GuestPrompt';
 import { Card, Chip, Row, SectionTitle, T, ToggleRow, styles } from '@/components/ui';
 import { LANGS, useI18n } from '@/i18n';
 import { useSession } from '@/state/session';
+import { useMode } from '@/state/mode';
 import { colors } from '@/theme';
 import { Avatar } from '@/components/Avatar';
 
@@ -30,6 +31,7 @@ function confirm(message: string, onYes: () => void, yes: string, no: string) {
 export default function Profile() {
   const { t, lang, setLang } = useI18n();
   const { signedIn, me, signOut } = useSession();
+  const { setMode } = useMode();
   const qc = useQueryClient();
   const notify = useQuery({ queryKey: ['notify'], queryFn: () => api.get<NotifySettings>('/me/notifications'), enabled: signedIn });
   const setNotify = useMutation({
@@ -118,10 +120,24 @@ export default function Profile() {
         {languageCard}
         {helpCard}
 
-        <Pressable accessibilityRole="button" onPress={() => Alert.alert(t.profile.operatorTitle, t.profile.operatorSoon)} style={{ backgroundColor: colors.primarySoft, borderRadius: 20, padding: 16, gap: 4 }}>
-          <T weight="700" style={{ color: colors.primaryDark }}>{t.profile.operatorTitle}</T>
-          <T size={13} style={{ color: colors.primaryDark }}>{`${t.profile.operatorSub} ›`}</T>
-        </Pressable>
+        {me?.operator ? (
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => {
+              setMode('operator');
+              router.replace('/op');
+            }}
+            style={{ backgroundColor: colors.navy, borderRadius: 20, padding: 16, gap: 4 }}
+          >
+            <T weight="700" style={{ color: colors.white }}>{`${t.op.switchToOperator} ›`}</T>
+            <T size={13} style={{ color: '#C9DBEE' }}>{`${me.operator.companyName} · ${t.op.status[me.operator.status as keyof typeof t.op.status] ?? ''}`}</T>
+          </Pressable>
+        ) : (
+          <Pressable accessibilityRole="button" onPress={() => router.push('/onboarding')} style={{ backgroundColor: colors.primarySoft, borderRadius: 20, padding: 16, gap: 4 }}>
+            <T weight="700" style={{ color: colors.primaryDark }}>{t.profile.operatorTitle}</T>
+            <T size={13} style={{ color: colors.primaryDark }}>{`${t.profile.operatorSub} ›`}</T>
+          </Pressable>
+        )}
 
         <Card style={{ paddingVertical: 4, gap: 0 }}>
           <Row title={t.profile.logout} onPress={() => signOut()} />

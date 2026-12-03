@@ -95,7 +95,10 @@ export default function ChatScreen() {
   if (!chat.data) return <ErrorView error={chat.error} onRetry={() => chat.refetch()} />;
   const c = chat.data;
   const support = c.kind === 'support';
+  // Тот же экран у оператора: собеседник — покупатель, свои сообщения — от оператора.
+  const role: 'buyer' | 'operator' = c.peer.kind === 'buyer' ? 'operator' : 'buyer';
   const title = support ? t.common.support : c.peer.name ?? '';
+  const placeholder = support ? t.chats.placeholderSupport : role === 'operator' ? t.op.requests.writeBuyer : t.chats.placeholder;
 
   return (
     <SafeAreaView style={styles.screen}>
@@ -113,7 +116,7 @@ export default function ChatScreen() {
       {c.context && (
         <Pressable
           accessibilityRole="button"
-          onPress={() => (c.context!.type === 'order' ? router.push(`/order/${c.context!.orderId}`) : router.push(`/tour/${c.context!.tourId}`))}
+          onPress={() => (role === 'operator' ? undefined : c.context!.type === 'order' ? router.push(`/order/${c.context!.orderId}`) : router.push(`/tour/${c.context!.tourId}`))}
           style={{ marginHorizontal: 16, marginBottom: 8, padding: 12, borderRadius: 14, backgroundColor: colors.bgSoft, gap: 2 }}
         >
           <T weight="600">{destLabel(c.context.destination)}</T>
@@ -135,7 +138,7 @@ export default function ChatScreen() {
           keyExtractor={(m) => m.id}
           contentContainerStyle={{ padding: 16, gap: 8 }}
           onContentSizeChange={() => list.current?.scrollToEnd({ animated: false })}
-          renderItem={({ item: m }) => <Bubble m={m} />}
+          renderItem={({ item: m }) => <Bubble m={m} role={role} />}
           ListEmptyComponent={messages.isLoading ? <Loading /> : undefined}
         />
         {!support && (
@@ -152,8 +155,8 @@ export default function ChatScreen() {
             </Pressable>
           )}
           <TextInput
-            accessibilityLabel={support ? t.chats.placeholderSupport : t.chats.placeholder}
-            placeholder={support ? t.chats.placeholderSupport : t.chats.placeholder}
+            accessibilityLabel={placeholder}
+            placeholder={placeholder}
             placeholderTextColor="#8A99A8"
             value={draft}
             onChangeText={setDraft}
@@ -177,7 +180,7 @@ export default function ChatScreen() {
   );
 }
 
-function Bubble({ m }: { m: ChatMessage }) {
+function Bubble({ m, role }: { m: ChatMessage; role: 'buyer' | 'operator' }) {
   const { t } = useI18n();
   if (m.sender === 'system') {
     return (
@@ -186,7 +189,7 @@ function Bubble({ m }: { m: ChatMessage }) {
       </View>
     );
   }
-  const mine = m.sender === 'buyer';
+  const mine = m.sender === role;
   return (
     <View style={{ alignSelf: mine ? 'flex-end' : 'flex-start', maxWidth: '82%', gap: 6 }}>
       {m.attachments.map((a) =>

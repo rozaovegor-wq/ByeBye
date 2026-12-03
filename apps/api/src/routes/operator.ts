@@ -13,6 +13,7 @@ import { cancelConfirmedByOperator, confirmOrder, orderInclude, rejectOrder, ser
 import { getSettings } from '../services/settings.js';
 import { destinationName, loadTour, recalcBuyerPrice, recordPriceIfChanged, serializeOperatorTour, tourInclude } from '../services/tours.js';
 import { notifyFavoritesAboutTour } from '../services/favoritesNotify.js';
+import { ensureBuyerOperatorChat } from '../services/chat.js';
 
 const DOC_KINDS = ['registration', 'license', 'insurance', 'bank_details'] as const;
 const INCLUDED = ['flight', 'hotel', 'meals', 'transfer', 'insurance', 'visa'] as const;
@@ -350,6 +351,16 @@ export async function operatorRoutes(app: FastifyInstance) {
     await cancelConfirmedByOperator(operator.id, user.id, id, b.reason);
     const o = await prisma.order.findUniqueOrThrow({ where: { id }, include: orderInclude });
     return serializeOrder(o, req.lang, 'operator');
+  });
+
+  /** «Написать покупателю» из заявки: чат с покупателем этого заказа. */
+  app.post('/operator/orders/:id/chat', async (req) => {
+    const { operator } = await requireOperatorMember(req);
+    const { id } = parse(z.object({ id: z.string().uuid() }), req.params);
+    const o = await prisma.order.findUnique({ where: { id } });
+    if (!o || o.operatorId !== operator.id || o.status === 'created' || o.status === 'payment_failed') throw notFound();
+    const chat = await ensureBuyerOperatorChat(prisma, o.buyerId, operator.id, { orderId: o.id });
+    return { id: chat.id };
   });
 
   // ─── Выплаты (ТЗ, раздел 5.5) ────────────────────────────────────
