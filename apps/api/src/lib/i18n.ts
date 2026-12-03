@@ -46,6 +46,11 @@ export const systemMessages: Record<string, Record<Lang, string>> = {
     kz: 'Оператор расталған броньды болдырмады. Қолдау қызметі ақшаны қайтарумен айналысуда.',
     en: 'The operator cancelled the confirmed booking. Support is already handling the refund.',
   },
+  order_cancelled_by_buyer: {
+    ru: 'Покупатель отменил бронь №{number} до подтверждения. Деньги разблокированы.',
+    kz: 'Сатып алушы №{number} броньды растауға дейін болдырмады. Ақша босатылды.',
+    en: 'The traveller cancelled booking No. {number} before confirmation. The money has been released.',
+  },
   off_platform_warning: {
     ru: 'Договаривайтесь только в этом чате: так сделка остаётся под защитой платформы.',
     kz: 'Тек осы чатта келісіңіз: осылайша мәміле платформаның қорғауында болады.',

@@ -96,6 +96,7 @@
 | POST | `/orders` 👤 | `{ tourId, travelers, expectedTotalKzt, firstTravelerName, paymentMethod: "card" \| "kaspi" \| "apple_pay" \| "google_pay" }` + `Idempotency-Key`. Создаёт заказ `created` и платёж. Ответ `{ order, payment: { redirectUrl } }` — страница оплаты провайдера. Ошибки `TOUR_UNAVAILABLE`, `NOT_ENOUGH_SEATS`, `PRICE_CHANGED` (с новой ценой) |
 | GET | `/orders?tab=upcoming\|past` 👤 | Мои заказы |
 | GET | `/orders/{id}` 👤 | Детали: статус, таймер `operatorDeadlineAt`, суммы, туристы, тур, `canReview` |
+| POST | `/orders/{id}/cancel` 👤 | Отмена покупателем, пока оператор не подтвердил: холд снимается, места освобождаются, оператору — уведомление. Ошибка `ORDER_WRONG_STATUS` после подтверждения |
 | POST | `/orders/{id}/review` 👤 | `{ rating: 1–5, tags: ["as_described", "fast_reply", "polite", "helpful"], text? }`. Ошибки `ORDER_NOT_COMPLETED`, `REVIEW_EXISTS` |
 
 После возврата с платёжной страницы приложение открывает экран «Оплата прошла» и следит за статусом заказа через WebSocket (событие `order.updated`).

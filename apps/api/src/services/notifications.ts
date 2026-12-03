@@ -64,6 +64,11 @@ const templates: Record<string, Record<Lang, { title: string; body: string }>> =
     kz: { title: 'Жаңа өтінім', body: '{dest}, {travelers} турист. {minutes} минут ішінде растаңыз.' },
     en: { title: 'New booking request', body: '{dest}, {travelers} travellers. Please confirm within {minutes} minutes.' },
   },
+  op_order_cancelled_by_buyer: {
+    ru: { title: 'Бронь отменена покупателем', body: 'Заявка №{number} больше не ждёт ответа. Места вернулись в продажу.' },
+    kz: { title: 'Бронь сатып алушымен болдырылмады', body: '№{number} өтінім енді жауап күтпейді. Орындар сатылымға қайтты.' },
+    en: { title: 'Booking cancelled by the traveller', body: 'Request No. {number} no longer needs a reply. The seats are back on sale.' },
+  },
   op_deadline_soon: {
     ru: { title: 'Осталось 10 минут', body: 'Заявка №{number} ждёт ответа. Иначе бронь отменится автоматически.' },
     kz: { title: '10 минут қалды', body: '№{number} өтінім жауап күтуде. Әйтпесе бронь автоматты түрде жойылады.' },

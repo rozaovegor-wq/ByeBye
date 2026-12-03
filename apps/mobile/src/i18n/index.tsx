@@ -43,13 +43,18 @@ interface I18n {
 const Ctx = createContext<I18n | null>(null);
 
 export function I18nProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>(deviceLang());
+  const [lang, setLangState] = useState<Lang>(() => {
+    const l = deviceLang();
+    setApiLang(l);
+    return l;
+  });
   const [ready, setReady] = useState(false);
   const [chosen, setChosen] = useState(false);
 
   useEffect(() => {
     storage.get('lang').then((saved) => {
       if (saved === 'kz' || saved === 'ru' || saved === 'en') {
+        setApiLang(saved);
         setLangState(saved);
         setChosen(true);
       }
@@ -58,6 +63,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const setLang = useCallback((l: Lang) => {
+    setApiLang(l);
     setLangState(l);
     setChosen(true);
     storage.set('lang', l);

@@ -182,6 +182,7 @@ export const kz: Dict = {
       rejected: 'Оператор броньды растамады',
       expired: 'Оператор уақытында жауап бермеді',
       cancelled_by_operator: 'Оператор броньды болдырмады',
+      cancelled_by_buyer: 'Сіз броньды болдырмадыңыз',
     },
     hint: {
       awaiting_operator: '{time} қалды',
@@ -191,8 +192,11 @@ export const kz: Dict = {
       rejected: 'Ақша қайтарылды',
       expired: 'Ақша қайтарылды',
       cancelled_by_operator: 'Қайтару рәсімделуде',
+      cancelled_by_buyer: 'Ақша босатылды',
     },
     awaitingNote: 'Оператор уақытында растамаса немесе бас тартса, ақша автоматты түрде қайтарылады.',
+    cancel: 'Броньды болдырмау',
+    cancelConfirm: 'Броньды болдырмау керек пе? Оператор растамағанша бұл тегін: бұғатталған ақша картаға қайтады.',
     detailsTitle: 'Тапсырыс № {number}',
     firstTraveler: 'Бірінші турист',
     paymentMethod: 'Төлем тәсілі',
@@ -378,7 +382,7 @@ export const kz: Dict = {
       cancelConfirm: 'Расталған броньды болдырмау керек пе? Оферта шарты бойынша сатып алушыға толық соманы қайтаруыңыз керек.',
       firstTraveler: 'Бірінші турист',
       empty: { pending: 'Жаңа өтінімдер жоқ', confirmed: 'Расталған брондар жоқ', completed: 'Аяқталған брондар жоқ' },
-      status: { confirmed: 'Расталды', completed: 'Сапар аяқталды', rejected: 'Қабылданбады', expired: 'Уақытында жауап берілмеді', cancelled_by_operator: 'Сіз болдырмадыңыз' },
+      status: { confirmed: 'Расталды', completed: 'Сапар аяқталды', rejected: 'Қабылданбады', expired: 'Уақытында жауап берілмеді', cancelled_by_operator: 'Сіз болдырмадыңыз', cancelled_by_buyer: 'Сатып алушы болдырмады' },
       paid: 'Төленді',
     },
     payouts: {

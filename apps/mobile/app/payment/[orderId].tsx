@@ -48,7 +48,7 @@ export default function PaymentStatus() {
   const o = order.data;
   const paid = !['created', 'payment_failed'].includes(o.status);
   const confirmed = ['confirmed', 'completed'].includes(o.status);
-  const closed = ['rejected', 'expired', 'cancelled_by_operator'].includes(o.status);
+  const closed = ['rejected', 'expired', 'cancelled_by_operator', 'cancelled_by_buyer'].includes(o.status);
 
   const title = o.status === 'payment_failed' ? t.payment.failedTitle : o.status === 'created' ? t.payment.waitingPay : confirmed ? t.payment.confirmed : closed ? t.orders.status[o.status] : t.payment.paidTitle;
   const sub = o.status === 'payment_failed' ? t.payment.failedSub : o.status === 'created' ? t.payment.waitingPaySub : confirmed ? t.payment.confirmedSub : closed ? t.orders.hint[o.status as 'rejected'] : t.payment.paidSub;

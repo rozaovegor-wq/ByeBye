@@ -180,6 +180,7 @@ export const ru = {
       rejected: 'Оператор не подтвердил бронь',
       expired: 'Оператор не ответил вовремя',
       cancelled_by_operator: 'Оператор отменил бронь',
+      cancelled_by_buyer: 'Вы отменили бронь',
     },
     hint: {
       awaiting_operator: 'Осталось {time}',
@@ -189,8 +190,11 @@ export const ru = {
       rejected: 'Деньги возвращены',
       expired: 'Деньги возвращены',
       cancelled_by_operator: 'Оформляем возврат',
+      cancelled_by_buyer: 'Деньги разблокированы',
     },
     awaitingNote: 'Если оператор не подтвердит бронь вовремя или откажет, деньги вернутся автоматически.',
+    cancel: 'Отменить бронь',
+    cancelConfirm: 'Отменить бронь? Пока оператор её не подтвердил, это бесплатно: заблокированные деньги вернутся на карту.',
     detailsTitle: 'Заказ № {number}',
     firstTraveler: 'Первый турист',
     paymentMethod: 'Способ оплаты',
@@ -376,7 +380,7 @@ export const ru = {
       cancelConfirm: 'Отменить подтверждённую бронь? По договору оферты вы обязаны вернуть покупателю полную сумму.',
       firstTraveler: 'Первый турист',
       empty: { pending: 'Новых заявок нет', confirmed: 'Подтверждённых броней нет', completed: 'Завершённых броней нет' },
-      status: { confirmed: 'Подтверждена', completed: 'Поездка завершена', rejected: 'Отклонена', expired: 'Не ответили вовремя', cancelled_by_operator: 'Отменена вами' },
+      status: { confirmed: 'Подтверждена', completed: 'Поездка завершена', rejected: 'Отклонена', expired: 'Не ответили вовремя', cancelled_by_operator: 'Отменена вами', cancelled_by_buyer: 'Отменена покупателем' },
       paid: 'Выплачено',
     },
     payouts: {

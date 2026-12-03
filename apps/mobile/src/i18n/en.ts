@@ -181,6 +181,7 @@ export const en: Dict = {
       rejected: 'The operator did not confirm',
       expired: 'The operator did not reply in time',
       cancelled_by_operator: 'The operator cancelled the booking',
+      cancelled_by_buyer: 'You cancelled the booking',
     },
     hint: {
       awaiting_operator: '{time} left',
@@ -190,8 +191,11 @@ export const en: Dict = {
       rejected: 'Money returned',
       expired: 'Money returned',
       cancelled_by_operator: 'Refund in progress',
+      cancelled_by_buyer: 'Money released',
     },
     awaitingNote: 'If the operator does not confirm in time or declines, the money is returned automatically.',
+    cancel: 'Cancel booking',
+    cancelConfirm: 'Cancel this booking? It is free until the operator confirms: the held money returns to your card.',
     detailsTitle: 'Order No. {number}',
     firstTraveler: 'Lead traveller',
     paymentMethod: 'Payment method',
@@ -377,7 +381,7 @@ export const en: Dict = {
       cancelConfirm: 'Cancel a confirmed booking? Under the offer agreement you must refund the traveller in full.',
       firstTraveler: 'Lead traveller',
       empty: { pending: 'No new requests', confirmed: 'No confirmed bookings', completed: 'No finished bookings' },
-      status: { confirmed: 'Confirmed', completed: 'Trip completed', rejected: 'Declined', expired: 'Not answered in time', cancelled_by_operator: 'Cancelled by you' },
+      status: { confirmed: 'Confirmed', completed: 'Trip completed', rejected: 'Declined', expired: 'Not answered in time', cancelled_by_operator: 'Cancelled by you', cancelled_by_buyer: 'Cancelled by traveller' },
       paid: 'Paid out',
     },
     payouts: {

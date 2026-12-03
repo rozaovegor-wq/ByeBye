@@ -11,6 +11,7 @@ export type OrderStatus =
   | 'rejected'
   | 'expired'
   | 'cancelled_by_operator'
+  | 'cancelled_by_buyer'
   | 'completed';
 
 export interface Destination {

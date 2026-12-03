@@ -223,7 +223,7 @@ settings — настройки платформы (ставка сбора, с�
 | buyer_id | uuid → users | |
 | tour_id | uuid → tours | |
 | operator_id | uuid → operators | Копия для быстрых выборок |
-| status | enum `created`,`payment_failed`,`awaiting_operator`,`confirmed`,`rejected`,`expired`,`cancelled_by_operator`,`completed`,`refunded` | |
+| status | enum `created`,`payment_failed`,`awaiting_operator`,`confirmed`,`rejected`,`expired`,`cancelled_by_operator`,`cancelled_by_buyer`,`completed` | |
 | travelers_count | smallint 1–6 | |
 | operator_price_kzt | bigint | За человека, на момент покупки |
 | buyer_price_kzt | bigint | За человека, на момент покупки |

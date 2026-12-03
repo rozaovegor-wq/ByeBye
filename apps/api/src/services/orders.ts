@@ -389,6 +389,45 @@ export async function cancelConfirmedByOperator(operatorId: string, userId: stri
   return order;
 }
 
+/**
+ * Покупатель отменяет бронь, пока оператор её не подтвердил (ТЗ, вопрос 16): бесплатно,
+ * холд снимается, места освобождаются. После подтверждения — только через поддержку.
+ */
+export async function cancelByBuyer(buyerId: string, orderId: string) {
+  const provider = getPaymentProvider();
+  let messageRef: { chatId: string; id: string } | null = null;
+  const order = await prisma.$transaction(async (tx) => {
+    const order = await lockOrder(tx, orderId);
+    if (order.buyerId !== buyerId) throw notFound();
+    if (order.status !== 'created' && order.status !== 'awaiting_operator') throw new AppError('ORDER_WRONG_STATUS', 409);
+    const payments = await tx.payment.findMany({ where: { orderId, status: { in: ['pending', 'held'] } } });
+    for (const p of payments) {
+      // Снимаем холд внутри транзакции: если банк ответит ошибкой, отмена не сохранится и её можно повторить.
+      if (p.status === 'held' && p.providerPaymentId) {
+        try {
+          await provider.release(p.providerPaymentId);
+        } catch {
+          throw new AppError('PAYMENT_ERROR', 502);
+        }
+      }
+      await tx.payment.update({ where: { id: p.id }, data: { status: p.status === 'held' ? 'released' : 'failed' } });
+    }
+    const updated = await setStatus(tx, order, 'cancelled_by_buyer', 'buyer', buyerId);
+    await releaseSeats(tx, order.tourId, order.travelersCount);
+    if (order.status === 'awaiting_operator') {
+      const chat = await ensureBuyerOperatorChat(tx, order.buyerId, order.operatorId, {});
+      messageRef = { chatId: chat.id, id: (await postSystemMessage(tx, chat.id, 'order_cancelled_by_buyer', { number: order.number })).id };
+    }
+    return { before: order.status, updated };
+  });
+  if (messageRef) await broadcastMessage((messageRef as { chatId: string }).chatId, (messageRef as { id: string }).id);
+  await emitOrderUpdate(orderId);
+  if (order.before === 'awaiting_operator') {
+    await notifyOperator(order.updated.operatorId, 'op_order_cancelled_by_buyer', { number: order.updated.number }, { orderId });
+  }
+  return order.updated;
+}
+
 // ─── Выплаты и возвраты ────────────────────────────────────────────
 
 export async function sendPayout(payoutId: string) {

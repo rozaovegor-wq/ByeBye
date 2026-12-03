@@ -93,6 +93,7 @@ export function Orders() {
             ['cancelled_by_operator', 'Отменены оператором'],
             ['rejected', 'Отклонены'],
             ['expired', 'Без ответа'],
+            ['cancelled_by_buyer', 'Отменены покупателем'],
           ]}
         />
       )}

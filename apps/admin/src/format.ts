@@ -34,6 +34,7 @@ export const orderStatus: Record<string, [string, 'info' | 'success' | 'danger' 
   rejected: ['Отклонён оператором', 'danger'],
   expired: ['Оператор не ответил', 'danger'],
   cancelled_by_operator: ['Отменён оператором', 'danger'],
+  cancelled_by_buyer: ['Отменён покупателем', 'muted'],
 };
 
 export const paymentStatus: Record<string, [string, 'info' | 'success' | 'danger' | 'warn' | 'muted']> = {

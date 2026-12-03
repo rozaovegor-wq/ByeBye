@@ -1,7 +1,7 @@
-import { Pressable, View } from 'react-native';
+import { Alert, Platform, Pressable, View } from 'react-native';
 import { router } from 'expo-router';
-import { useMutation } from '@tanstack/react-query';
-import { api } from '@/api/client';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { api, ApiError } from '@/api/client';
 import type { ChatSummary, Order } from '@/api/types';
 import { count, formatDay, formatMoney, formatRange, useI18n } from '@/i18n';
 import { colors } from '@/theme';
@@ -18,6 +18,7 @@ const tones = {
   rejected: 'danger',
   expired: 'danger',
   cancelled_by_operator: 'danger',
+  cancelled_by_buyer: 'muted',
 } as const;
 
 function daysUntil(iso: string | null) {
@@ -33,6 +34,26 @@ export function OrderCard({ o, showDetails = true }: { o: Order; showDetails?: b
     mutationFn: () => api.post<ChatSummary>('/chats', { operatorId: o.operator.id, tourId: o.tour.id }),
     onSuccess: (c) => router.push(`/chat/${c.id}`),
   });
+  const qc = useQueryClient();
+  const cancel = useMutation({
+    mutationFn: () => api.post<Order>(`/orders/${o.id}/cancel`),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['orders'] });
+      qc.invalidateQueries({ queryKey: ['order', o.id] });
+    },
+    onError: (e) => Alert.alert('', e instanceof ApiError && e.message ? e.message : t.common.error),
+  });
+  const askCancel = () => {
+    if (Platform.OS === 'web') {
+      if (window.confirm(t.orders.cancelConfirm)) cancel.mutate();
+      return;
+    }
+    Alert.alert(t.orders.cancel, t.orders.cancelConfirm, [
+      { text: t.common.close, style: 'cancel' },
+      { text: t.orders.cancel, style: 'destructive', onPress: () => cancel.mutate() },
+    ]);
+  };
+  const canCancel = o.status === 'awaiting_operator' || o.status === 'created';
   const days = daysUntil(o.tour.departureDate);
   const hint =
     o.status === 'awaiting_operator'
@@ -77,6 +98,7 @@ export function OrderCard({ o, showDetails = true }: { o: Order; showDetails?: b
           ) : null}
           {showDetails && <Button small title={t.orders.details} kind="secondary" onPress={() => router.push(`/order/${o.id}`)} style={{ flex: 1 }} />}
         </View>
+        {canCancel && <Button small title={t.orders.cancel} kind="ghost" loading={cancel.isPending} onPress={askCancel} />}
       </Card>
     </Pressable>
   );

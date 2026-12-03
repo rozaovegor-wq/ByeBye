@@ -5,7 +5,7 @@ import { requireUser } from '../lib/auth.js';
 import { AppError, notFound } from '../lib/errors.js';
 import { limit } from '../lib/rateLimit.js';
 import { parse } from '../lib/validation.js';
-import { createOrder, orderInclude, quote, serializeOrder } from '../services/orders.js';
+import { cancelByBuyer, createOrder, orderInclude, quote, serializeOrder } from '../services/orders.js';
 import { recalcOperatorRating } from '../services/stats.js';
 
 const reviewTags = ['as_described', 'fast_reply', 'polite', 'helpful'] as const;
@@ -61,6 +61,15 @@ export async function orderRoutes(app: FastifyInstance) {
     // Пока заказ не оплачен — ссылка на страницу оплаты, чтобы вернуться к ней из приложения.
     const payment = o.status === 'created' ? await prisma.payment.findFirst({ where: { orderId: id, status: 'pending' } }) : null;
     return { ...serializeOrder(o, req.lang, 'buyer'), paymentUrl: payment?.redirectUrl ?? null };
+  });
+
+  /** Отмена брони покупателем до подтверждения оператором. */
+  app.post('/orders/:id/cancel', async (req) => {
+    const user = await requireUser(req);
+    const { id } = parse(z.object({ id: z.string().uuid() }), req.params);
+    await cancelByBuyer(user.id, id);
+    const o = await prisma.order.findUniqueOrThrow({ where: { id }, include: orderInclude });
+    return serializeOrder(o, req.lang, 'buyer');
   });
 
   /** Отзыв — только после поездки, оплаченной через приложение, один на заказ (ТЗ, раздел 3.7). */

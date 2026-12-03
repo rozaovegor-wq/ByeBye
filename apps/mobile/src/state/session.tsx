@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Platform } from 'react-native';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
@@ -40,9 +40,16 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const [signedIn, setSignedIn] = useState(false);
 
+  // Сменился язык — перезагружаем данные: названия стран, городов и системные сообщения приходят с сервера на этом языке.
+  const firstLang = useRef(true);
   useEffect(() => {
     setApiLang(lang);
-  }, [lang]);
+    if (firstLang.current) {
+      firstLang.current = false;
+      return;
+    }
+    qc.invalidateQueries();
+  }, [lang, qc]);
 
   useEffect(() => {
     loadTokens().then((t) => {

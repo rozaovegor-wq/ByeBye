@@ -308,7 +308,7 @@ export async function operatorRoutes(app: FastifyInstance) {
     const statuses = {
       pending: ['awaiting_operator'],
       confirmed: ['confirmed'],
-      completed: ['completed', 'rejected', 'expired', 'cancelled_by_operator'],
+      completed: ['completed', 'rejected', 'expired', 'cancelled_by_operator', 'cancelled_by_buyer'],
     } as const;
     const orders = await prisma.order.findMany({
       where: { operatorId: operator.id, status: { in: [...statuses[tab]] } },
