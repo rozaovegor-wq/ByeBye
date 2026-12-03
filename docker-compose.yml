@@ -1,0 +1,42 @@
+# Сервер, база и админка ByeBye одной командой (для проверки и для простого сервера):
+#   cp deploy/.env.example deploy/.env   # и заполнить секреты
+#   docker compose up -d --build
+# Сервер API: http://localhost:3000, админка: http://localhost:8080
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: byebye
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Укажите DB_PASSWORD в deploy/.env}
+      POSTGRES_DB: byebye
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U byebye']
+      interval: 5s
+      retries: 20
+
+  api:
+    build: { context: ., dockerfile: deploy/api.Dockerfile }
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+    env_file: deploy/.env
+    environment:
+      DATABASE_URL: postgresql://byebye:${DB_PASSWORD}@db:5432/byebye
+    volumes:
+      - files:/data/storage
+    ports:
+      - '${API_PORT:-3000}:3000'
+
+  admin:
+    build: { context: ., dockerfile: deploy/admin.Dockerfile }
+    restart: unless-stopped
+    depends_on: [api]
+    ports:
+      - '${ADMIN_PORT:-8080}:80'
+
+volumes:
+  db-data:
+  files:

@@ -15,6 +15,16 @@ const schema = z.object({
   PUSH_PROVIDER: z.enum(['console']).default('console'),
   PAYMENT_WEBHOOK_SECRET: z.string().min(8),
   PUBLIC_URL: z.string().url().default('http://localhost:3000'),
+  /** Тестовая страница оплаты на тестовом сервере с NODE_ENV=production (до договора с провайдером). */
+  ALLOW_TEST_PAYMENTS: z
+    .string()
+    .optional()
+    .transform((v) => v === 'true'),
+  /** Сайты, которым разрешены запросы из браузера (админка на отдельном домене), через запятую. Пусто — любые. */
+  CORS_ORIGINS: z
+    .string()
+    .optional()
+    .transform((v) => (v ? v.split(',').map((s) => s.trim()).filter(Boolean) : [])),
   ENABLE_JOBS: z
     .string()
     .optional()

@@ -38,7 +38,7 @@ export async function webhookRoutes(app: FastifyInstance) {
   });
 
   // ─── Тестовая страница оплаты (только с тестовым провайдером, не в проде) ───
-  if (config.PAYMENT_PROVIDER !== 'mock' || isProd) return;
+  if (config.PAYMENT_PROVIDER !== 'mock' || (isProd && !config.ALLOW_TEST_PAYMENTS)) return;
 
   app.get('/mock-pay/:paymentId', async (req, reply) => {
     const { paymentId } = parse(z.object({ paymentId: z.string().uuid() }), req.params);

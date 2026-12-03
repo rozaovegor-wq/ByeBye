@@ -4,3 +4,4 @@ dist/
 *.log
 coverage/
 apps/api/storage/
+deploy/.env

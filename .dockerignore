@@ -1,0 +1,7 @@
+**/node_modules
+**/dist
+**/.env
+apps/api/storage
+apps/mobile
+prototype
+.git

@@ -4,7 +4,7 @@ import multipart from '@fastify/multipart';
 import rateLimit from '@fastify/rate-limit';
 import websocket from '@fastify/websocket';
 import { Prisma } from '@prisma/client';
-import { isProd, isTest } from './config.js';
+import { config, isProd, isTest } from './config.js';
 import { AppError, errorMessage } from './lib/errors.js';
 import { parseLang, type Lang } from './lib/i18n.js';
 import { authRoutes } from './routes/auth.js';
@@ -53,7 +53,7 @@ export async function buildApp() {
     req.lang = parseLang(req.headers['accept-language']);
   });
 
-  await app.register(cors, { origin: true });
+  await app.register(cors, { origin: config.CORS_ORIGINS.length ? config.CORS_ORIGINS : true });
   await app.register(rateLimit, { global: false });
   await app.register(multipart, { limits: { fileSize: MAX_UPLOAD_BYTES, files: 1 } });
   await app.register(websocket);
