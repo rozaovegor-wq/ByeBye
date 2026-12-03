@@ -170,6 +170,7 @@
 | POST | `/operator/orders/{id}/confirm` 🧳 | Подтвердить. Ошибка `DEADLINE_PASSED` |
 | POST | `/operator/orders/{id}/reject` 🧳 | `{ reason }` — отказ, автоматический возврат |
 | POST | `/operator/orders/{id}/cancel` 🧳 | `{ reason }` — отмена подтверждённой брони, открывает спор |
+| POST | `/operator/orders/{id}/chat` 🧳 | «Написать покупателю»: чат с покупателем этого заказа → `{ id }` |
 | GET | `/operator/payouts?month=2026-11` 🧳 | Сумма за месяц, история выплат |
 
 ## 10. Платёжный провайдер (вебхуки)
@@ -192,12 +193,14 @@
 | POST | `/operators/{id}/reject` | `{ reason }` |
 | POST | `/operators/{id}/reset-decision` | «Отменить решение» |
 | POST | `/operators/{id}/suspend` | Приостановить, скрыть туры |
-| GET | `/tours?status=moderation` | Туры на модерации |
+| GET | `/tours?status=moderation&operatorId=` | Туры по статусу (и оператору) |
+| GET | `/tours/{id}` | Один тур со всеми полями |
 | POST | `/tours/{id}/publish` | Опубликовать |
 | POST | `/tours/{id}/request-changes` | `{ comment }` — вернуть на доработку |
 | POST | `/tours/{id}/withdraw` | Снять с продажи |
 | GET | `/disputes?status=open` | Жалобы и споры |
-| GET | `/disputes/{id}` | Спор + заказ + переписка |
+| GET | `/disputes/{id}` | Спор + заказ |
+| GET | `/disputes/{id}/chat` | Переписка покупателя с оператором (просмотр пишется в журнал) |
 | POST | `/disputes/{id}/hold-payout` | «Удержать из выплат» |
 | POST | `/disputes/{id}/refund` | `{ amountKzt }` — возврат покупателю |
 | POST | `/disputes/{id}/close` | `{ resolution, comment }` |

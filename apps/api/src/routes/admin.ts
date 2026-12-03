@@ -270,6 +270,14 @@ export async function adminRoutes(app: FastifyInstance) {
     };
   });
 
+  app.get('/tours/:id', async (req) => {
+    await requireAdmin(req, ['moderator']);
+    const { id } = parse(idParam, req.params);
+    const t = await loadTour(id);
+    if (!t) throw notFound();
+    return { ...(await serializeOperatorTour(t, req.lang)), operator: { id: t.operatorId, name: t.operator.companyName } };
+  });
+
   /** Публикация: фиксируем ставку сбора на момент публикации и цену для покупателя. */
   app.post('/tours/:id/publish', async (req) => {
     const admin = await requireAdmin(req, ['moderator']);
@@ -367,6 +375,22 @@ export async function adminRoutes(app: FastifyInstance) {
         createdAt: d.createdAt.toISOString(),
         order: d.order ? serializeOrder(d.order, req.lang, 'admin') : null,
       })),
+    };
+  });
+
+  app.get('/disputes/:id', async (req) => {
+    await requireAdmin(req, ['support', 'finance']);
+    const { id } = parse(idParam, req.params);
+    const d = await prisma.dispute.findUnique({ where: { id }, include: { order: { include: orderInclude } } });
+    if (!d) throw notFound();
+    return {
+      id: d.id,
+      status: d.status,
+      reason: d.reason,
+      openedBy: d.openedBy,
+      resolutionComment: d.resolutionComment,
+      createdAt: d.createdAt.toISOString(),
+      order: d.order ? serializeOrder(d.order, req.lang, 'admin') : null,
     };
   });
 

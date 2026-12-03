@@ -1,0 +1,22 @@
+name: Mobile & admin checks
+
+on:
+  push:
+    paths: ['apps/mobile/**', 'apps/admin/**', 'package-lock.json', '.github/workflows/apps.yml']
+  pull_request:
+    paths: ['apps/mobile/**', 'apps/admin/**', 'package-lock.json', '.github/workflows/apps.yml']
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck -w apps/mobile
+      - run: npm test -w apps/mobile
+      - run: npm run typecheck -w apps/admin
+      - run: npm run build -w apps/admin

@@ -1,9 +1,15 @@
 {
   "name": "byebye",
   "private": true,
-  "workspaces": ["apps/*"],
+  "workspaces": [
+    "apps/*"
+  ],
   "scripts": {
     "api:dev": "npm run dev -w apps/api",
-    "api:test": "npm test -w apps/api"
+    "api:test": "npm test -w apps/api",
+    "admin:dev": "npm run dev -w apps/admin",
+    "admin:build": "npm run build -w apps/admin",
+    "mobile:start": "npm run start -w apps/mobile",
+    "check": "npm run typecheck -w apps/api && npm run typecheck -w apps/mobile && npm run typecheck -w apps/admin && npm test -w apps/mobile"
   }
 }

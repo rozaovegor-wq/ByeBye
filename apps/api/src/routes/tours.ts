@@ -15,12 +15,12 @@ import {
   visibleTourWhere,
 } from '../services/tours.js';
 
-const csv = <T extends z.ZodTypeAny>(item: T) =>
-  z
-    .string()
-    .optional()
-    .transform((v) => (v ? v.split(',').filter(Boolean) : undefined))
-    .pipe(z.array(item).optional());
+/** Список через запятую в адресе запроса: ?meals=breakfast,all_inclusive */
+const csvList = z
+  .string()
+  .max(200)
+  .optional()
+  .transform((v) => (v ? v.split(',').filter(Boolean) : undefined));
 
 const searchQuery = z.object({
   fromCityId: z.string().uuid().optional(),
@@ -29,8 +29,8 @@ const searchQuery = z.object({
   when: z.enum(['today_tomorrow', 'week', 'two_weeks', 'any']).default('any'),
   travelers: z.coerce.number().int().min(1).max(6).default(1),
   maxPrice: z.coerce.number().int().positive().optional(),
-  meals: csv(z.enum(['none', 'breakfast', 'half_board', 'all_inclusive'])),
-  stars: csv(z.coerce.number().int().min(1).max(5)),
+  meals: csvList.pipe(z.array(z.enum(['none', 'breakfast', 'half_board', 'all_inclusive'])).max(4).optional()),
+  stars: csvList.pipe(z.array(z.enum(['1', '2', '3', '4', '5'])).max(5).optional()).transform((v) => v?.map(Number)),
   minRating: z.coerce.number().min(0).max(5).optional(),
   sort: z.enum(['departure', 'ending_soon', 'price']).default('departure'),
   cursor: z.string().optional(),

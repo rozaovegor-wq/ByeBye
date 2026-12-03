@@ -93,7 +93,7 @@ export async function meRoutes(app: FastifyInstance) {
 
   app.put('/me/saved-filters', async (req) => {
     const user = await requireUser(req);
-    const filters = parse(z.record(z.unknown()), req.body);
+    const filters = parse(z.record(z.string(), z.unknown()), req.body);
     await prisma.buyerSettings.upsert({
       where: { userId: user.id },
       create: { userId: user.id, savedFilters: filters as never },

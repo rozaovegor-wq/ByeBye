@@ -263,6 +263,10 @@ describe('опасные ситуации', () => {
     const disputes = await api('GET', '/api/admin/v1/disputes', { token: await adminToken() });
     const d = disputes.body.items.find((x: any) => x.order?.id === id);
     expect(d).toBeTruthy();
+    const one = await api('GET', `/api/admin/v1/disputes/${d.id}`, { token: await adminToken() });
+    expect(one.body.order.number).toBe(o.body.order.number);
+    const tourCard = await api('GET', `/api/admin/v1/tours/${tourId}`, { token: await adminToken() });
+    expect(tourCard.body.operator.id).toBe(op.operatorId);
     const refund = await api('POST', `/api/admin/v1/disputes/${d.id}/refund`, { token: await adminToken(), body: { amountKzt: 416_000 } });
     expect(refund.status).toBe(200);
     expect((await prisma.payment.findFirstOrThrow({ where: { orderId: id } })).status).toBe('refunded');
