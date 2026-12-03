@@ -24,6 +24,7 @@ import { emit, userChannel, ADMIN_CHANNEL } from './realtime.js';
 import { getSettings } from './settings.js';
 import { destinationLabel, destinationName, releaseSeats, tourAvailability } from './tours.js';
 import { fileUrl } from './files.js';
+import { notifyFavoritesAboutTour } from './favoritesNotify.js';
 
 // ─── Вспомогательное ───────────────────────────────────────────────
 
@@ -262,6 +263,12 @@ async function onPaymentHeld(paymentId: string) {
     travelers: order.travelersCount,
     minutes: settings.operator_response_minutes,
   }, { orderId: order.id });
+  // Места раскупают — тем, у кого тур в избранном, сообщаем «осталось мало мест».
+  const tour = await prisma.tour.findUnique({ where: { id: order.tourId } });
+  if (tour?.seatsTotal != null) {
+    const left = tour.seatsTotal - tour.seatsReserved;
+    await notifyFavoritesAboutTour(order.tourId, null, left + order.travelersCount, order.buyerId);
+  }
   return { ok: true };
 }
 

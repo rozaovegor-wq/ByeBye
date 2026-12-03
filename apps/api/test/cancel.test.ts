@@ -86,3 +86,21 @@ describe('отмена брони покупателем до подтвержд
     }
   });
 });
+
+describe('избранное', () => {
+  it('когда места раскупают, тем, у кого тур в избранном, приходит «осталось мало мест»', async () => {
+    const { consolePush } = await import('../src/providers/messaging.js');
+    const tourId = await createPublishedTour(op.token, { seatsTotal: 5 });
+    const fan = await loginUser();
+    await api('POST', '/api/v1/me/push-tokens', { token: fan.token, body: { token: `ExponentPushToken[fan-${Date.now()}]`, platform: 'ios' } });
+    await api('PUT', `/api/v1/favorites/${tourId}`, { token: fan.token });
+
+    const buyer = await loginUser();
+    consolePush.sent.length = 0;
+    const o = await createOrder(buyer.token, tourId, 3); // было 5 мест — осталось 2
+    await mockPay(o.body.order.id);
+    const lowSeats = consolePush.sent.filter((p) => p.message.title === 'Осталось мало мест');
+    expect(lowSeats).toHaveLength(1);
+    expect(lowSeats[0].message.body).toContain('2');
+  });
+});

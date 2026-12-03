@@ -8,7 +8,12 @@ import { destinationLabel } from './tours.js';
  * Уведомления по избранному (ТЗ, раздел 3.11): цена снизилась или осталось мало мест.
  * Вызывается после изменения тура оператором.
  */
-export async function notifyFavoritesAboutTour(tourId: string, previousPrice: number | null, previousSeatsLeft: number | null) {
+export async function notifyFavoritesAboutTour(
+  tourId: string,
+  previousPrice: number | null,
+  previousSeatsLeft: number | null,
+  excludeUserId?: string,
+) {
   const tour = await prisma.tour.findUnique({
     where: { id: tourId },
     include: { destination: true, favorites: { include: { user: true } } },
@@ -22,6 +27,7 @@ export async function notifyFavoritesAboutTour(tourId: string, previousPrice: nu
     (previousSeatsLeft == null || previousSeatsLeft > s.low_seats_threshold);
 
   for (const f of tour.favorites) {
+    if (f.userId === excludeUserId) continue;
     const lang = f.user.language as Lang;
     const dest = destinationLabel(tour.destination, lang);
     if (priceDropped) {
