@@ -2,6 +2,7 @@
 **/dist
 **/.env
 apps/api/storage
-apps/mobile
+apps/mobile/.expo
+apps/mobile/web-build
 prototype
 .git

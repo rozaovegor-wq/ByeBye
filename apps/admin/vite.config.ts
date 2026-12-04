@@ -3,6 +3,8 @@ import react from '@vitejs/plugin-react';
 
 // В разработке запросы /api и /ws уходят на локальный сервер ByeBye.
 export default defineConfig({
+  // ADMIN_BASE=/admin/ — когда админка открывается по адресу /admin/ (тестовый сервер).
+  base: process.env.ADMIN_BASE ?? '/',
   plugins: [react()],
   server: {
     port: 5173,

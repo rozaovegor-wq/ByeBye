@@ -8,7 +8,14 @@ import { storage } from '@/storage';
 import type { ApiErrorBody } from './types';
 
 const fromEnv = process.env.EXPO_PUBLIC_API_URL;
-export const API_URL = (fromEnv && fromEnv.length > 0 ? fromEnv : 'http://localhost:3000').replace(/\/$/, '');
+/**
+ * Адрес сервера. «same-origin» — веб-версия открыта с того же адреса, что и сервер (тестовый сервер в интернете).
+ */
+function resolveApiUrl() {
+  if (fromEnv === 'same-origin' && Platform.OS === 'web' && typeof window !== 'undefined') return window.location.origin;
+  return fromEnv && fromEnv.length > 0 && fromEnv !== 'same-origin' ? fromEnv : 'http://localhost:3000';
+}
+export const API_URL = resolveApiUrl().replace(/\/$/, '');
 
 export class ApiError extends Error {
   constructor(

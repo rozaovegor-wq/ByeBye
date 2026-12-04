@@ -20,6 +20,7 @@ import { webhookRoutes } from './routes/webhooks.js';
 import { adminRoutes } from './routes/admin.js';
 import { realtimeRoutes } from './routes/realtime.js';
 import { MAX_UPLOAD_BYTES } from './services/files.js';
+import { registerStatic } from './static.js';
 
 declare module 'fastify' {
   interface FastifyRequest {
@@ -94,6 +95,7 @@ export async function buildApp() {
   );
   await app.register(adminRoutes, { prefix: '/api/admin/v1' });
   await app.register(realtimeRoutes);
+  registerStatic(app, { webDir: config.WEB_DIR, adminDir: config.ADMIN_DIR });
 
   return app;
 }

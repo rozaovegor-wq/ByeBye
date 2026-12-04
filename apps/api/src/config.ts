@@ -25,6 +25,16 @@ const schema = z.object({
     .string()
     .optional()
     .transform((v) => (v ? v.split(',').map((s) => s.trim()).filter(Boolean) : [])),
+  /** Только для тестового сервера: постоянный код входа вместо SMS (например 1111). В настоящем запуске — пусто. */
+  DEMO_SMS_CODE: z
+    .string()
+    .regex(/^\d{4}$/, 'DEMO_SMS_CODE: 4 цифры')
+    .optional()
+    .or(z.literal('').transform(() => undefined)),
+  /** Папка с собранной веб-версией приложения покупателя — раздаётся по адресу /. */
+  WEB_DIR: z.string().optional(),
+  /** Папка с собранной веб-админкой — раздаётся по адресу /admin/. */
+  ADMIN_DIR: z.string().optional(),
   ENABLE_JOBS: z
     .string()
     .optional()

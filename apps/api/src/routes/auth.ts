@@ -2,6 +2,7 @@ import { limit } from '../lib/rateLimit.js';
 import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
 import { prisma } from '../db.js';
+import { config } from '../config.js';
 import { AppError } from '../lib/errors.js';
 import { hmac, randomDigits, randomToken, safeEqual } from '../lib/crypto.js';
 import { normalizePhone, parse } from '../lib/validation.js';
@@ -50,7 +51,8 @@ export async function authRoutes(app: FastifyInstance) {
           resendAfterSec: Math.ceil(OTP_RESEND_SEC - (Date.now() - recent[0].createdAt.getTime()) / 1000),
         });
       }
-      const code = randomDigits(4);
+      // На тестовом сервере SMS не уходят, поэтому код постоянный (DEMO_SMS_CODE).
+      const code = config.DEMO_SMS_CODE ?? randomDigits(4);
       await prisma.otpCode.create({
         data: { phone, codeHash: hmac(`${phone}:${code}`), expiresAt: new Date(Date.now() + OTP_TTL_MS) },
       });

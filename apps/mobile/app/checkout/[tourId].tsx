@@ -4,6 +4,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import * as WebBrowser from 'expo-web-browser';
+import { openPaymentInTab } from '@/payment';
 import { api, ApiError } from '@/api/client';
 import type { Order, PaymentMethod, TourDetails } from '@/api/types';
 import { Icon } from '@/components/Icon';
@@ -54,8 +55,10 @@ export default function Checkout() {
       );
       qc.invalidateQueries({ queryKey: ['orders'] });
       // Страница оплаты провайдера; после неё возвращаемся в приложение по ссылке byebye://payment-result.
-      if (Platform.OS === 'web') window.open(r.payment.redirectUrl, '_blank');
-      else await WebBrowser.openAuthSessionAsync(r.payment.redirectUrl, 'byebye://payment-result');
+      // В браузере (Safari на iPhone не открывает новую вкладку после ожидания ответа сервера)
+      // переходим на страницу оплаты в этой же вкладке, а она возвращает на экран оплаты заказа.
+      if (Platform.OS === 'web') return openPaymentInTab(r.payment.redirectUrl, r.order.id);
+      await WebBrowser.openAuthSessionAsync(r.payment.redirectUrl, 'byebye://payment-result');
       router.replace(`/payment/${r.order.id}`);
     } catch (e) {
       if (e instanceof ApiError && e.code === 'PRICE_CHANGED') {
@@ -153,3 +156,4 @@ export default function Checkout() {
     </SafeAreaView>
   );
 }
+

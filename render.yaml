@@ -1,0 +1,38 @@
+# Тестовый сервер ByeBye на Render — создаётся кнопкой из docs/test-server.md.
+# Бесплатный тариф: сервер засыпает через 15 минут без посещений (первое открытие ~1 минута),
+# бесплатная база Render удаляется через 30 дней. Для настоящего запуска не подходит.
+services:
+  - type: web
+    name: byebye-test
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./deploy/render.Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: byebye-test-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: PAYMENT_WEBHOOK_SECRET
+        generateValue: true
+      - key: FILE_ENCRYPTION_KEY
+        generateValue: true
+      - key: ALLOW_TEST_PAYMENTS
+        value: 'true'
+      - key: DEMO_SMS_CODE
+        value: '1111'
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+
+databases:
+  - name: byebye-test-db
+    plan: free
+    region: frankfurt
+    databaseName: byebye
+    user: byebye

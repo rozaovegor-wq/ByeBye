@@ -199,22 +199,30 @@ async function runLocked(name: string, fn: () => Promise<number>, log: FastifyBa
   }
 }
 
+/**
+ * Задачи выполняются по одной: каждая держит соединение с базой, пока работает, а на маленьком
+ * сервере (например, бесплатном тестовом) соединений мало — запросы покупателей не должны их ждать.
+ */
+let queue: Promise<void> = Promise.resolve();
+
 export function startJobs(log: FastifyBaseLogger) {
   for (const j of jobs) {
-    let running = false;
-    const tick = async () => {
-      if (running) return;
-      running = true;
-      await runLocked(j.name, j.fn, log);
-      running = false;
+    let pending = false;
+    const tick = () => {
+      if (pending) return; // эта задача уже ждёт своей очереди или выполняется
+      pending = true;
+      queue = queue.then(async () => {
+        await runLocked(j.name, j.fn, log);
+        pending = false;
+      });
     };
     timers.push(setInterval(tick, j.every));
-    setTimeout(tick, 5_000);
+    timers.push(setTimeout(tick, 5_000));
   }
 }
 
 export function stopJobs() {
-  for (const t of timers) clearInterval(t);
+  for (const t of timers) clearTimeout(t);
   timers.length = 0;
 }
 

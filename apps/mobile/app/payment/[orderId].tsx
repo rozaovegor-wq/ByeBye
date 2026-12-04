@@ -3,6 +3,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import * as WebBrowser from 'expo-web-browser';
+import { openPaymentInTab } from '@/payment';
 import { api } from '@/api/client';
 import type { ChatSummary, Order } from '@/api/types';
 import { Icon } from '@/components/Icon';
@@ -95,8 +96,8 @@ export default function PaymentStatus() {
             <Button
               title={t.payment.openPayment}
               onPress={async () => {
-                if (Platform.OS === 'web') window.open(o.paymentUrl!, '_blank');
-                else await WebBrowser.openAuthSessionAsync(o.paymentUrl!, 'byebye://payment-result');
+                if (Platform.OS === 'web') return openPaymentInTab(o.paymentUrl!, o.id);
+                await WebBrowser.openAuthSessionAsync(o.paymentUrl!, 'byebye://payment-result');
                 order.refetch();
               }}
             />

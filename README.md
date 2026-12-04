@@ -23,3 +23,5 @@
 
 ## Размещение
 `docker-compose.yml` и папка `deploy/` — сервер, база и админка одной командой (см. `docs/developer-handoff.md`, раздел 3).
+
+Тестовый сервер в интернете для проверки на телефоне — `render.yaml`, инструкция в `docs/test-server.md`.

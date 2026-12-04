@@ -14,6 +14,11 @@ function escapeHtml(s: string) {
   return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 }
 
+/** Куда вернуться после тестовой оплаты в веб-версии: только адрес на этом же сайте (начинается с одного «/»). */
+function returnPath(v: unknown): string | null {
+  return typeof v === 'string' && /^\/(?![\/\\])[\w\-\/]*$/.test(v) ? v : null;
+}
+
 function page(title: string, body: string) {
   return `<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escapeHtml(title)}</title>
@@ -44,6 +49,8 @@ export async function webhookRoutes(app: FastifyInstance) {
     const { paymentId } = parse(z.object({ paymentId: z.string().uuid() }), req.params);
     const p = await prisma.payment.findUnique({ where: { id: paymentId }, include: { order: true } });
     if (!p) throw notFound();
+    const back = returnPath((req.query as Record<string, unknown>)?.return);
+    const hidden = back ? `<input type="hidden" name="return" value="${escapeHtml(back)}">` : '';
     const done = p.status !== 'pending';
     reply.type('text/html');
     return page(
@@ -54,16 +61,17 @@ export async function webhookRoutes(app: FastifyInstance) {
 <p class="note">Это тестовая страница: настоящие деньги не списываются. После договора с платёжным провайдером здесь будет его страница оплаты.</p>
 ${
   done
-    ? `<p>Статус платежа: <b>${escapeHtml(p.status)}</b>. Вернитесь в приложение.</p>`
-    : `<form method="post"><input type="hidden" name="action" value="pay"><button class="pay">Оплатить</button></form>
-<form method="post"><input type="hidden" name="action" value="fail"><button class="fail">Имитировать отказ банка</button></form>`
+    ? `<p>Статус платежа: <b>${escapeHtml(p.status)}</b>. Вернитесь в приложение.</p>${back ? `<p><a href="${escapeHtml(back)}">Вернуться в ByeBye</a></p>` : ''}`
+    : `<form method="post"><input type="hidden" name="action" value="pay">${hidden}<button class="pay">Оплатить</button></form>
+<form method="post"><input type="hidden" name="action" value="fail">${hidden}<button class="fail">Имитировать отказ банка</button></form>`
 }`,
     );
   });
 
   app.post('/mock-pay/:paymentId', async (req, reply) => {
     const { paymentId } = parse(z.object({ paymentId: z.string().uuid() }), req.params);
-    const { action } = parse(z.object({ action: z.enum(['pay', 'fail']) }), req.body);
+    const { action, return: ret } = parse(z.object({ action: z.enum(['pay', 'fail']), return: z.string().optional() }), req.body);
+    const back = returnPath(ret);
     const p = await prisma.payment.findUnique({ where: { id: paymentId } });
     if (!p?.providerPaymentId) throw notFound();
     // Формируем подписанное уведомление так же, как его прислал бы настоящий провайдер.
@@ -75,7 +83,7 @@ ${
       'Готово',
       `<h1>${action === 'pay' ? 'Оплата прошла' : 'Оплата отклонена'}</h1>
 <p>${action === 'pay' ? 'Деньги удержаны до подтверждения брони оператором.' : 'Деньги не списаны.'} Вернитесь в приложение.</p>
-<script>setTimeout(function(){location.href='byebye://payment-result?paymentId=${p.id}'},800)</script>`,
+<script>setTimeout(function(){location.href=${JSON.stringify(back ?? `byebye://payment-result?paymentId=${p.id}`)}},800)</script>`,
     );
   });
 }
